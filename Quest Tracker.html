@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lords of the Fallen Quests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday companion you glance at mid-play: calm, dark, gothic
+   IDEA a pilgrim's ledger of oaths; the Umbral lamp reveals the lines still hidden
+   PICTURE the oath board: one sigil ring per NPC filling with progress, plus three ending pillars
+   COLOUR night slate ground, bone ink, Umbral teal accent, Radiant gold, Inferno red for warnings
+   TYPE Cinzel display + Alegreya Sans text
+   LAYOUT laptop: title row with playthrough controls, oath board full width, ledger in two columns; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#111016);--panel:light-dark(#fff,#1a1921);--line:light-dark(#d8d3c9,#2c2a36);--ink:light-dark(#19171e,#ebe6da);--mute:light-dark(#5d5966,#a39eab);--um:light-dark(#0d7466,#6fd3bf);--ra:light-dark(#8f6a0e,#e2c27a);--in:light-dark(#b0241c,#ff6e61);--chip:light-dark(#ebe8e1,#24222c);--track:light-dark(#e3dfd6,#2a2833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:radial-gradient(120% 140% at 85% 0%,color-mix(in oklab,var(--um) 22%,transparent),transparent 60%),var(--bg);border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+.prof{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button,select{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--um)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--um);outline-offset:2px}
+.pri{background:var(--um);color:var(--bg);border-color:var(--um);font-weight:700}
+.danger{color:var(--in)}
+input[type=text],input[type=search],textarea{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;width:100%}
+.board{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.ptitle b{font-family:Cinzel,serif;font-size:18px}
+.ptitle span{color:var(--mute);font-size:15px;white-space:nowrap}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.ring{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:6px 2px;min-height:44px;border-radius:12px;text-align:center}
+.ring:hover{background:var(--chip)}
+.ring svg{width:54px;height:54px}
+.ring small{font-size:13px;line-height:1.2;color:var(--ink)}
+.ring.failed small{color:var(--in);text-decoration:line-through}
+.pills{display:grid;gap:14px}
+.pill b{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.pill b span{font-weight:400;color:var(--mute);white-space:nowrap}
+.pill.locked b{color:var(--mute)}.pill.locked .bar{background:repeating-linear-gradient(135deg,var(--track) 0 6px,transparent 6px 12px);opacity:.7}.pill.locked .bar i{display:none}
+.bar{height:12px;border-radius:6px;background:var(--track);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;background:var(--chip);border-color:transparent;padding:0 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools input{flex:1 1 200px;max-width:320px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--um);color:var(--bg);font-weight:700}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card.done{border-color:color-mix(in oklab,var(--um) 50%,var(--line))}
+.card.failed{opacity:.75}
+.card summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+.card summary::-webkit-details-marker{display:none}
+.card summary svg{width:46px;height:46px}
+.npc{font-size:14px;color:var(--mute);display:block}
+.qt{font-family:Cinzel,serif;font-weight:600;font-size:19px;line-height:1.2;display:block}
+.st{font-size:14px;white-space:nowrap;border-radius:999px;padding:3px 10px;background:var(--chip)}
+.st.active{background:color-mix(in oklab,var(--um) 22%,transparent)}
+.st.done{background:var(--um);color:var(--bg)}
+.st.failed{background:color-mix(in oklab,var(--in) 22%,transparent);color:var(--in)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.sum{margin:12px 0 8px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0 0 10px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:2px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px;border-radius:10px}
+.step.next{background:color-mix(in oklab,var(--um) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--um) 40%,transparent)}
+.step input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--um);cursor:pointer}
+.step label{cursor:pointer}
+.step.ck label .tx{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--mute) 60%,transparent)}
+.loc{display:block;font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px;background:color-mix(in oklab,var(--in) 18%,transparent);color:var(--in);white-space:nowrap}
+.warn{display:block;font-size:15px;color:var(--in);margin-top:2px}
+.veil .tx,.veil .loc,.veil .warn{filter:blur(6px);user-select:none}
+.veil input{pointer-events:none;opacity:.4}
+.lamp{width:100%;margin:6px 0 4px;border-style:dashed;color:var(--um)}
+.fails{border:1px solid color-mix(in oklab,var(--in) 40%,var(--line));border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.fails b{color:var(--in)}
+.fails ul{margin:4px 0 0;padding-left:20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{font-size:15px}
+.note{margin-top:10px;min-height:60px;resize:vertical;font-size:16px}
+.low{font-size:13px;color:var(--mute);margin-top:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.list{margin:0;padding-left:20px}.list li{margin-bottom:8px}
+.list small{color:var(--mute)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+footer{color:var(--mute);font-size:15px}
+footer a{color:var(--um);overflow-wrap:anywhere}
+.msg{font-size:15px;color:var(--um);min-height:1.5em}
+.sync{margin-bottom:20px;padding:14px 18px}
+.srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stitle{font-family:Cinzel,serif;font-size:18px;margin-right:6px}
+#sslot{flex:1 1 260px;max-width:440px}
+.smsg{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.smsg.ok{color:var(--um)}.smsg.err{color:var(--in)}
+.smsg code{font-size:14px;overflow-wrap:anywhere}
+.save{font-size:15px;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in oklab,var(--um) 10%,transparent)}
+.save b{color:var(--um)}
+body.app .web-only{display:none}
+body:not(.app) .app-only{display:none}
+.auto{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.auto input{width:20px;height:20px;accent-color:var(--um)}
+@media(max-width:900px){.board,.ledger,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tools{position:static}.head{align-items:start}.tools .wrap{gap:6px}.tools input{max-width:none}.rings{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.bar i,.ring circle{transition:none}}
+</style></head><body>
+<header class="band top"><div class="wrap">
+  <div class="head">
+    <div><h1>Lords of the Fallen quest tracker</h1>
+    <p class="sub">Every NPC questline and ending, step by step. Tick steps as you play; your progress stays in this browser.</p></div>
+    <div class="prof">
+      <label for="pf" class="npc" style="width:100%">Playthrough</label>
+      <select id="pf" aria-label="Playthrough"></select>
+      <input id="pn" type="text" aria-label="Rename playthrough" style="width:170px">
+      <button id="padd" type="button">New</button>
+      <button id="pdel" type="button" class="danger">Delete</button>
+    </div>
+  </div>
+  <div class="panel sync">
+    <div class="srow">
+      <b class="stitle">Sync with save</b>
+      <button type="button" id="sdefb" class="pri web-only">Select default folder</button>
+      <button type="button" id="sfoldb" class="web-only">Choose save folder</button>
+      <button type="button" id="sfileb" class="web-only">Pick .sav files</button>
+      <button type="button" id="srefb" class="app-only">Refresh saves</button>
+      <label class="app-only auto"><input type="checkbox" id="sauto" checked> Update automatically when the game saves</label>
+      <input type="file" id="sfold" webkitdirectory multiple hidden>
+      <input type="file" id="sfile" accept=".sav" multiple hidden>
+      <select id="sslot" aria-label="Save to sync" disabled><option>No saves loaded yet</option></select>
+      <button type="button" id="ssync" class="pri" disabled>Sync with save</button>
+    </div>
+    <p class="smsg" id="smsg">Your saves are in <code>%LOCALAPPDATA%\LOTF2\Saved\SaveGames</code>. They're read in this browser only and never uploaded.</p>
+  </div>
+  <div class="board">
+    <div class="panel"><div class="ptitle"><b>Questlines</b><span id="qsum"></span></div><div class="rings" id="rings"></div></div>
+    <div class="panel"><div class="ptitle"><b>Endings</b><span>requirements met</span></div><div class="pills" id="pills"></div></div>
+  </div>
+</div></header>
+<div class="tools"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <input id="srch" type="search" placeholder="Search NPC, item, place" aria-label="Search quests">
+  <div class="seg" role="group" aria-label="Spoilers"><button type="button" data-sp="next">Next step only</button><button type="button" data-sp="all">Show all</button></div>
+</div></div>
+<main>
+<section class="band"><div class="wrap"><h2>Questlines</h2><div class="ledger" id="ql"></div></div></section>
+<section class="band alt" id="endings"><div class="wrap"><h2>Endings</h2><div class="ledger" id="el"></div></div></section>
+<section class="band"><div class="wrap cols">
+  <div><h2>Missables and points of no return</h2><ul class="list" id="miss"></ul></div>
+  <div><h2>Tips for moving questlines along</h2><ul class="list" id="tips"></ul></div>
+</div></section>
+<section class="band alt"><div class="wrap cols">
+  <div><h2>Back up progress</h2><p class="sub" style="margin-top:0">Progress lives in this browser only. Copy a code to keep it safe or move it to another device.</p>
+    <div class="acts"><button id="cp" type="button" class="pri">Copy progress code</button><button id="rst" type="button" class="danger">Reset this playthrough</button></div><p class="msg" id="cpm"></p></div>
+  <div><label for="imp"><b>Restore from a code</b></label><textarea id="imp" rows="3" placeholder="Paste a progress code" style="margin-top:8px"></textarea>
+    <div class="acts"><button id="impb" type="button">Import as new playthrough</button></div><p class="msg" id="impm"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <p>Quest data compiled in December 2026 from community guides and wikis, rewritten as short steps. Guides sometimes disagree; steps marked “less certain” are worth double-checking. Not affiliated with Hexworks or CI Games.</p>
+  <p>Save sync reads the game's own quest flags. Completed, failed and locked states are exact; for quests still in progress the game numbers its steps differently from the guides, so the ticked position is an estimate. Sync only adds ticks and never removes ones you set yourself.</p>
+  <details><summary>Sources</summary><ul class="list" id="src"></ul></details>
+</div></footer>
+<script type="application/json" id="qd">{
+  "sources": [
+    "https://thelordsofthefallen.wiki.fextralife.com/Quests",
+    "https://thelordsofthefallen.wiki.fextralife.com/Npcs",
+    "https://thelordsofthefallen.wiki.fextralife.com/Adyr's+Faithful+Servant",
+    "https://thelordsofthefallen.wiki.fextralife.com/Brothers+of+Mournstead",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Missing+Pendant",
+    "https://thelordsofthefallen.wiki.fextralife.com/Kukajin+of+The+Envenomed",
+    "https://thelordsofthefallen.wiki.fextralife.com/Expose+the+Hallowed+Sentinels",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Dark+Crusader+Mission",
+    "https://thelordsofthefallen.wiki.fextralife.com/Free+the+Tortured+Prisoner",
+    "https://thelordsofthefallen.wiki.fextralife.com/Save+the+Blacksmith",
+    "https://thelordsofthefallen.wiki.fextralife.com/Recover+the+Scattered+Tablets",
+    "https://thelordsofthefallen.wiki.fextralife.com/Rescue+the+Hound",
+    "https://thelordsofthefallen.wiki.fextralife.com/Forlorn+Hound",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Man+Who+Seeks+The+Lamp",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Paladin's+Request",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Rejected+Pilgrim",
+    "https://thelordsofthefallen.wiki.fextralife.com/A+Captain's+Journey",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Way+of+the+Bucket",
+    "https://thelordsofthefallen.wiki.fextralife.com/Molhu",
+    "https://thelordsofthefallen.wiki.fextralife.com/Pieta",
+    "https://thelordsofthefallen.wiki.fextralife.com/The+Iron+Wayfarer",
+    "https://thelordsofthefallen.wiki.fextralife.com/Iselle",
+    "https://thelordsofthefallen.wiki.fextralife.com/Herald+of+the+Maw+Set",
+    "https://www.powerpyx.com/lords-of-the-fallen-2023-all-side-quests-walkthrough/",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/npcs/overview",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/npcs/andreas/where-to-find-andreads-of-ebbs-book-lords-of-the-fallen",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/skyrest-bridge/vendors/tortured-prisoner-guide-lords-of-the-fallen",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/npcs/damarose/damarose-quest-walkthrough-lords-of-the-fallen",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/npcs/drustan/drustan-locations-and-quest-guide-lords-of-the-fallen",
+    "https://www.gamerguides.com/lords-of-the-fallen-2023/guide/npcs/iron-wayfarer/iron-wayfarer-location-guide-and-how-to-complete-his-quest",
+    "https://gamesfuze.com/guides/lords-of-the-fallen-how-to-get-radiant-armor-set-trial-of-the-three-spirits/",
+    "https://www.100pguides.com/guides/lords-of-the-fallen-how-to-get-rhogar-armor",
+    "https://www.rpgsite.net/news/15778-lords-fallen-version-15-master-fate-update-now-available",
+    "https://www.rpgsite.net/news/16664-lords-of-the-fallen-version-1-7-update-npc-summons-combat-feel",
+    "https://thelordsofthefallen.wiki.fextralife.com/Illuminator+Aubrey's+Set",
+    "https://thelordsofthefallen.wiki.fextralife.com/General+Engstrom's+Set",
+    "https://thelordsofthefallen.wiki.fextralife.com/Bowl+of+Revelations",
+    "https://thelordsofthefallen.wiki.fextralife.com/Ending",
+    "https://thelordsofthefallen.wiki.fextralife.com/Vanguard+Barros'+Rosary",
+    "https://gamerguides.com/lords-of-the-fallen-2023/guide/npcs/exacter-dunmire",
+    "https://gamerguides.com/lords-of-the-fallen-2023/guide/npcs/kukajin",
+    "https://gamerguides.com/lords-of-the-fallen-2023/guide/npcs/thehk-ihir/thehk-ihir-quest-walkthrough-lords-of-the-fallen",
+    "https://gamerguides.com/lords-of-the-fallen-2023/guide/npcs/gerlinde-and-sparky/where-to-find-gerlindes-tablets-in-lords-of-the-fallen",
+    "https://www.gamepressure.com/lords-of-the-fallen-2023/adyr-ending/z511111",
+    "https://www.pcgamer.com/lords-of-the-fallen-rune-tablet-locations",
+    "https://www.gamerevolution.com/guides/950414-lords-of-the-fallen-upgrade-sanguinarix-use-saintly-quintessence",
+    "https://charlieintel.com/games/how-to-complete-lords-of-the-fallen-way-of-the-bucket-event-287760",
+    "https://mtmmo.com/news/1838--lords-of-the-fallen-inferno-quest-guide-general-engstrom-locations-routes--walkthrough",
+    "https://steamcommunity.com/app/1501750/discussions/0/3873718133739608619"
+  ],
+  "quests": [
+    {
+      "id": "gerlinde-sparky",
+      "npc": "Gerlinde the Blacksmith & Sparky",
+      "title": "Save the Blacksmith / Recover the Scattered Tablets",
+      "summary": "Free a Grouk smith from the mines under Pilgrim's Perch, then hunt down three rune tablets her manacled companion Sparky carved. The last tablet forces a choice between them.",
+      "firstMeet": "Locked in a cell in the mines below Pilgrim's Perch (elevator near Vestige of Blind Agatha)",
+      "rewards": "Blacksmith upgrades at Skyrest Bridge; rune slot options per tablet; Sparky route: runesmithing at Vestiges + 'Travels Resumed' trophy; Gerlinde route: Crafter's Essence",
+      "endingTie": null,
+      "steps": [
+        { "text": "Light the Vestige of Blind Agatha, ride the elevator opposite it down into the mines and kill the pilgrims/hounds by the ladders; one drops the Prison Cell Key.", "location": "Pilgrim's Perch (mines)", "missable": false, "warning": null },
+        { "text": "Follow the hammering to Gerlinde's cell, talk her out and hand over the Prison Cell Key.", "location": "Pilgrim's Perch (mines)", "missable": false, "warning": null },
+        { "text": "Return to Skyrest Bridge, talk to Gerlinde at her forge until her shop opens; she asks you to recover Sparky's tablets.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Pick up the Cracked Rune Tablet in Fitzroy's Gorge (near where Drustan is first met) and give it to Gerlinde.", "location": "Fitzroy's Gorge", "missable": false, "warning": null },
+        { "text": "After the Spurned Progeny, follow the Calrath mining district toward Sunless Skein, drop into a house and go down its stairs; loot the Chipped Rune Tablet from the fireplace (a Proselyte stands guard) and give it to Gerlinde. (PowerPyx calls this Lower Calrath; most guides say Upper Calrath.)", "location": "Upper Calrath (mining district)", "missable": false, "warning": null },
+        { "text": "Loot the Rune Tablet from a chest on the lower floor of the Tower of Penance.", "location": "Tower of Penance", "missable": false, "warning": null },
+        { "text": "Back at Skyrest Bridge both will ask for the final tablet. Give it to Sparky to free him (runesmithing at Vestiges, trophy; Gerlinde's prices double) or to Gerlinde (Crafter's Essence; Sparky vanishes after you rest or leave).", "location": "Skyrest Bridge", "missable": true, "warning": "Giving the last tablet to Gerlinde permanently removes Sparky and forfeits the trophy." }
+      ],
+      "failConditions": ["Never handing over the Prison Cell Key leaves Gerlinde imprisoned", "Final tablet to Gerlinde = Sparky gone for the playthrough"],
+      "confidence": "high"
+    },
+    {
+      "id": "byron-missing-pendant",
+      "npc": "Byron (with Winterberry)",
+      "title": "The Missing Pendant",
+      "summary": "A weary Vestige groundskeeper asks you to track down the thief of a pendant that belonged to someone he loved.",
+      "firstMeet": "Pilgrim's Perch, by the elevator in front of the Vestige of Blind Agatha",
+      "rewards": "Bemoaning and Celebration gestures, Umbral Eye of Ethryg, Catrin's Pendant, Byron's armour set and Byron's Shovel (sold by Winterberry), 'Moving On' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Talk to Byron at Pilgrim's Perch near the Vestige of Blind Agatha.", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Talk to him again beside the Vestige of Valade.", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "Find him by the Vestige of Catrin, exhaust dialogue and ask about the pendant (Bemoaning gesture).", "location": "Sunless Skein", "missable": false, "warning": null },
+        { "text": "Beat the Skinstealer, use the Drainage Control Key to drain the cistern and go down to find the merchant Winterberry; exhaust his dialogue (pendant is in his stock but not for sale; Celebration gesture).", "location": "Cistern / Revelation Depths", "missable": true, "warning": "Do NOT take the elevator up to Upper Calrath after the Skinstealer before reporting back to Byron." },
+        { "text": "Go back to Byron at the Vestige of Catrin and exhaust his dialogue.", "location": "Sunless Skein", "missable": true, "warning": null },
+        { "text": "Byron and Winterberry move to Skyrest Bridge; talk to Byron there until he's done (Eye of Ethryg). Winterberry's shop now includes Byron's gear.", "location": "Skyrest Bridge", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Entering Upper Calrath before telling Byron about Winterberry: Byron kills Winterberry; you can only find his shovel/pendant later in the Manse of the Hallowed Brothers"],
+      "confidence": "high"
+    },
+    {
+      "id": "thehk-ihir-rejected-pilgrim",
+      "npc": "Thehk-Ihir",
+      "title": "The Rejected Pilgrim",
+      "summary": "A pilgrim turned away by the Hallowed Sentinels wanders Mournstead selling scavenged goods. Keep meeting him along his journey.",
+      "firstMeet": "Scaffolding between Skyrest Bridge and Pilgrim's Perch",
+      "rewards": "Stick (weapon), Failed Pilgrim's armour set, 'Without Purpose' trophy; visits weaken the Abbess enemies",
+      "endingTie": null,
+      "steps": [
+        { "text": "Talk to him on the scaffolding past Andreas, on the way down to Pilgrim's Perch, until he gives you the Stick.", "location": "Skyrest Bridge / Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "After Gentle Gaverus, exit the cave into the Fen and talk to him by the Vestige of Olleren; he now sells scavenged items.", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "After The Hushed Saint (first beacon), talk to him by the Vestige of the Pale Butcher at the far end of the Fen, toward Fitzroy's Gorge.", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "Talk to him inside Skyrest Bridge next to the Vestige of Ethryg.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Talk to him next to the Vestige of Loash (before The Hollow Crow).", "location": "Fief of the Chill Curse", "missable": false, "warning": null },
+        { "text": "Talk to him next to the Vestige of Dieter (past Belled Rise; needs the Pilgrim's Perch Key).", "location": "Path of Devotion", "missable": false, "warning": null },
+        { "text": "Talk to him next to the Vestige of Brother Jeremiah in the catacombs.", "location": "Manse of the Hallowed Brothers", "missable": false, "warning": null },
+        { "text": "Talk to him next to the Vestige of Rosamund (after the Abbey gates and the nun-mage miniboss) and buy anything you want.", "location": "Abbey of the Hallowed Sisters", "missable": true, "warning": "His shop is gone once you open the church gate into The Empyrean (GamerGuides: he can also vanish after fast travel or reloading)." },
+        { "text": "Defeat Judge Cleric, the Radiant Sentinel and pick up the Thorned Chalice; he leaves Mournstead ('Without Purpose' trophy).", "location": "The Empyrean", "missable": false, "warning": null },
+        { "text": "Collect the Failed Pilgrim set on the upper floor of the Monastery overlooking the Judge Cleric arena: from the overlook at the far end, enter Umbral at the broken tower, follow the main path, then right and left.", "location": "The Empyrean", "missable": false, "warning": null }
+      ],
+      "failConditions": ["GamerGuides says every meeting is needed to progress; Fextralife doesn't say. Talk to him at every stop to be safe", "Opening the church gate into The Empyrean ends his shop"],
+      "confidence": "high"
+    },
+    {
+      "id": "exacter-dunmire",
+      "npc": "Exacter Dunmire",
+      "title": "The Dark Crusader Mission / Expose the Hallowed Sentinels",
+      "summary": "The Exacter who sends you to cleanse the beacons also collects relics that expose the Hallowed Sentinels, and his interest in the Umbral grows as you bring them.",
+      "firstMeet": "Defiled Sepulchre (tutorial); then Skyrest Bridge Main Hall",
+      "rewards": "Dark Crusader's Challenge gesture, his merchant stock (relics unlock spells/weapons/armour), Exacter Hat/Robes/Sleeves/Skirt, Exacter Dunmire's Cane, 'The Price of Knowledge' trophy",
+      "endingTie": "Radiant (he directs the beacon cleansing)",
+      "steps": [
+        { "text": "Talk to Dunmire in the Skyrest Bridge Main Hall, then meet him again deeper in the bridge and exhaust dialogue (gesture; his shop opens).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Take the Bloody Aspergillum from the tall statue on the left side of the Scourged Sister Delyth arena.", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Soulflay an Umbral Belly on the lower scaffolding (via a bone bridge in Umbral) for the Book of Sin.", "location": "Pilgrim's Perch - Descent", "missable": false, "warning": null },
+        { "text": "Get the Hallowed Sentinel Scripture: from the Vestige of Blind Agatha take the right-hand tunnel to the water, enter Umbral to open a path, pass the explosive-orb tunnel, then climb out to the high platform overlooking the Fen; it's in the Pureblade-guarded cage at the back.", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Find Vanguard Barros' Rosary on a corpse in a hut reached by the walkway after the Mendacious Visage miniboss (near an Emergence Effigy, before the Vestige of Valade). (PowerPyx lists it under Lower Calrath; Fextralife and GamerGuides say Forsaken Fen.)", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "Find Ravager Gregory's Rosary: climb the ladder left of the Vestige of Lydia the Numb Witch onto the roof planks, kill the two hidden Raw Manglers and loot the impaled Gregory.", "location": "Lower Calrath", "missable": false, "warning": null },
+        { "text": "Defeat Harrower Dervla for the Dark Crusader's Call.", "location": "Revelation Depths", "missable": false, "warning": null },
+        { "text": "Get the Umbral Tome: from the Vestige of Hooded Antulli go up the tunnel left of the Sunless Skein door, climb the spiral stairs, drop to the mage ledge, follow the planks and soulflay the Umbral Belly from the bone platform.", "location": "Upper Calrath / Sunless Skein entrance", "missable": false, "warning": null },
+        { "text": "Hand relics to Dunmire at Skyrest Bridge as you find them (rosaries unlock Vanguard/Ravager gear in his shop). After the Umbral Tome he moves to Molhu's room by the Shrine of the Putrid Mother; exhaust dialogue and buy his stock.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "In the Tower of Penance (Umbral, upper floors), break the boarded jail cell on a wooden platform and soulflay the stigma for the Perception Wisp; give it to Dunmire.", "location": "Tower of Penance", "missable": false, "warning": null },
+        { "text": "Find him in Sunless Skein by a stigma of a falling man, next to a poison pit (from the Vestige of Hooded Antulli follow the mine path; first ladder on the right, smash the wooden wall, go down). Talk, then rest.", "location": "Sunless Skein", "missable": false, "warning": null },
+        { "text": "Buy an Umbral Scouring Clump from Molhu (50 Umbral Scourings). At the back of Harrower Dervla's arena, climb to the altar by the well, pick up Dunmire's Ring and Rosary, offer the Clump at the altar to reach Mother's Lull and talk to him.", "location": "Revelation Depths (Mother's Lull)", "missable": false, "warning": null },
+        { "text": "Collect his gear (Exacter set, Dunmire's Cane) by a remnant halfway up the Umbral Tome tunnel near the Vestige of Hooded Antulli ('The Price of Knowledge' trophy).", "location": "Upper Calrath", "missable": false, "warning": null }
+      ],
+      "failConditions": ["None known; PowerPyx says the quest can't be missed"],
+      "confidence": "high"
+    },
+    {
+      "id": "damarose-adyrs-servant",
+      "npc": "Damarose the Marked",
+      "title": "Adyr's Faithful Servant",
+      "summary": "A devotee of Adyr warns you away from cleansing beacons and asks for ingredients for a dark ritual.",
+      "firstMeet": "Pilgrim's Perch, before the Scourged Sister Delyth fight; again before Gentle Gaverus",
+      "rewards": "Inferno merchant stock (incl. Adyr's Rage), Laughter gesture, Damarose's Cleaver, Damarose's armour set, Miranda's Touch, 'Part of the Divine' trophy",
+      "endingTie": "Inferno (she serves Adyr); she becomes a boss if you cleanse beacons",
+      "steps": [
+        { "text": "Talk to her in Pilgrim's Perch before Scourged Sister Delyth.", "location": "Pilgrim's Perch", "missable": false, "warning": "Cleansing ANY beacon from here on turns her hostile and ends the quest." },
+        { "text": "Talk to her again by Gentle Gaverus' arena (elevator down from Vestige of Blind Agatha).", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Kill Crimson Rector Percival and speak to her on the hilltop watching him.", "location": "Fitzroy's Gorge", "missable": false, "warning": null },
+        { "text": "Past the Ruiner bridge, soulflay the Umbral Tumor, smash the carriage, drop down and use the bone platforms to reach the Vestige of Betrayed Eliard; find her at the Shrine of Adyr (Laughter gesture).", "location": "Fitzroy's Gorge (Shrine of Adyr)", "missable": false, "warning": null },
+        { "text": "Bring her the Adyr-Worshipper's Saw from the red altar guarded by a Raw Mangler.", "location": "Cistern", "missable": false, "warning": null },
+        { "text": "Collect Infernal Enchantress Flesh and Spurned Progeny Flesh (both Lower Calrath bosses) and Lightreaper Flesh, then give all three to her.", "location": "Lower Calrath / Lightreaper arenas", "missable": false, "warning": null },
+        { "text": "Meet her at the Bramis Castle gates (burning building); she gives Damarose's Cleaver. Buy what you want now.", "location": "Bramis Castle", "missable": true, "warning": "Last chance to shop with her." },
+        { "text": "After The Sundered Monarch, climb the Throne Room stairs and loot her gear by the effigy of Adyr (trophy).", "location": "Bramis Castle (Throne Room)", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Cleansing any beacon (first is after The Hushed Saint) makes her hostile; she becomes a boss at the Bramis Castle gates (drops Cleaver)"],
+      "confidence": "high"
+    },
+    {
+      "id": "drustan-brothers",
+      "npc": "Drustan (and Melchior)",
+      "title": "Brothers of Mournstead",
+      "summary": "A cheerful man with a fake Umbral Lamp searches for his missing brother. Help him each time you meet him.",
+      "firstMeet": "Cave in Fitzroy's Gorge, near the Cracked Rune Tablet (Vestige of Betrayed Eliard)",
+      "rewards": "Wheezing gesture, Drustan's Hammer/Glove/Garb/Helm, Boar's Head Shield, Melchior's Ring, 'Hero Worship' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Talk to Drustan in the Fitzroy's Gorge cave.", "location": "Fitzroy's Gorge", "missable": true, "warning": null },
+        { "text": "Find him on the balcony below the Vestige of Lydia the Numb Witch (tavern/dining hall) and give him one Unripe Berry and exhaust his dialogue for the Wheezing gesture.", "location": "Lower Calrath", "missable": true, "warning": "Do not open the Fief of the Chill Curse door until you have met him here, or he skips this spot and the quest fails." },
+        { "text": "Find him freezing in the snow after the ice cave/cottage and light the campfire next to him.", "location": "Fief of the Chill Curse", "missable": true, "warning": "Not lighting the fire fails the quest." },
+        { "text": "In the Bramis Castle lava grounds, pass the fire in Umbral, kill the Shrouded Remnant, soulflay the platform and soulflay Drustan's stigma in the broken tower; loot his gear.", "location": "Bramis Castle", "missable": false, "warning": "A Ravenous Fascinator lurks at the tower edge." },
+        { "text": "After The Sundered Monarch, soulflay the new stigma in the Throne Room (Melchior) for the trophy.", "location": "Bramis Castle (Throne Room)", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Skipping any meeting", "Opening the Fief of the Chill Curse door before meeting him in Lower Calrath", "Not lighting the campfire (his remains with hammer/shield end up in the Fief gatehouse)"],
+      "confidence": "high"
+    },
+    {
+      "id": "kukajin-envenomed",
+      "npc": "Kukajin",
+      "title": "Save the Petrified Woman / Kukajin of the Envenomed",
+      "summary": "Restore a petrified mercenary, then hire her for each beacon boss and settle every invoice.",
+      "firstMeet": "Petrified in Forsaken Fen near the Vestige of Valade",
+      "rewards": "Pendant of Induration, Wilmarc's Catalyst, Kukajin's Sword/Armour/Gloves/Leggings, Envenomed Shield, 'A Trace of Venom' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Cast a Radiant healing spell (e.g. Cleansing Spring, Sanctify) on the petrified woman; she gives the Pendant of Induration.", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "Rest at the Vestige of Valade and return for Wilmarc's Catalyst behind where she stood.", "location": "Forsaken Fen", "missable": false, "warning": null },
+        { "text": "Talk to her in the sleeping-quarters alcove by the Main Hall to accept her terms.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Summon her at the moth swarm outside The Hushed Saint's arena, win, then go straight to Skyrest and pay 3,000 Vigor. On older patches her summon only appeared after you died to the boss once (PowerPyx); since v1.7 NPCs can be beckoned before the first attempt.", "location": "Forsaken Fen", "missable": true, "warning": "Killing The Hushed Saint without her pushes this quest to NG+. Fighting another boss before paying fails the quest." },
+        { "text": "Repeat summon + pay for Harrower Dervla (7,000).", "location": "Revelation Depths", "missable": true, "warning": null },
+        { "text": "Repeat for The Hollow Crow (6,000).", "location": "Fief of the Chill Curse", "missable": true, "warning": null },
+        { "text": "Repeat for Reinhold the Immured (7,500).", "location": "Tower of Penance", "missable": true, "warning": null },
+        { "text": "Repeat for Judge Cleric, the Radiant Sentinel (8,500).", "location": "The Empyrean", "missable": true, "warning": null },
+        { "text": "Repeat for The Lightreaper at its final Upper Calrath arena (8,500). Andreas of Ebb ambushes you in the alley after this fight either way.", "location": "Upper Calrath", "missable": true, "warning": "Must be the Upper Calrath fight. Summoning Kukajin here locks out Paladin Isaac's quest (and vice versa)." },
+        { "text": "Repeat for The Sundered Monarch (9,000).", "location": "Bramis Castle", "missable": true, "warning": null },
+        { "text": "After the final payment she says she's leaving; rest at a Vestige and pick up her gear where you paid her ('A Trace of Venom' trophy).", "location": "Skyrest Bridge", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Killing a listed boss without summoning her (players report The Hushed Saint/Dervla solo kills lock the quest)", "Missing a payment before the next boss: she turns hostile and waits in the Upper Calrath plaza near the Skyrest gatehouse (drops Kukajin's Sword)", "Choosing Isaac for the final Lightreaper fight", "Ironman mode: she doesn't appear for The Hushed Saint"],
+      "confidence": "high"
+    },
+    {
+      "id": "tortured-prisoner-sophesia",
+      "npc": "Tortured Prisoner (Sophesia)",
+      "title": "Free the Tortured Prisoner",
+      "summary": "A caged woman in Skyrest's crypt becomes a fire-spell merchant and summon; follow her as she uncovers who she was.",
+      "firstMeet": "Crypt cell under Skyrest Bridge (needs Skyrest Bridge Key)",
+      "rewards": "Tortured Prisoner's Head Cage, summon + fire spell shop, Elegant Perfume, Queen Sophesia's Ring and Catalyst, 'A Queen's Rest' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "In the crypt, go down to the suspended bridge, enter Umbral, soulflay three Umbral Tumors to move the platform, then kill the blocker on the wall for the Searing Accusation.", "location": "Skyrest Bridge (crypt)", "missable": false, "warning": null },
+        { "text": "Give the Searing Accusation to the prisoner, rest at the Vestige of Ethryg, and loot the Head Cage from the empty cell.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Find her by the Pieta arena outside Skyrest Bridge; she sells spells and can be summoned.", "location": "Skyrest Bridge (exterior)", "missable": false, "warning": null },
+        { "text": "Kill the Spurned Progeny for the Giant Eyeball and give it to her; she moves to the Spurned Progeny arena.", "location": "Lower Calrath", "missable": false, "warning": null },
+        { "text": "Get the Noblewoman set from the Upper Calrath marketplace, wear all of it, and talk to her at the Spurned Progeny arena.", "location": "Upper Calrath / Lower Calrath", "missable": false, "warning": null },
+        { "text": "Rest; she moves near the beacon entrance in Upper Calrath. Exhaust dialogue for the Elegant Perfume and new stock. Keep the perfume.", "location": "Upper Calrath", "missable": false, "warning": null },
+        { "text": "Pick up the Charred Letter by the burning plants beside the stairs up to the Vestige of the Bloody Pilgrim, and give it to her in Upper Calrath.", "location": "Bramis Castle approach", "missable": false, "warning": null },
+        { "text": "Talk to her at the Vestige of the Bloody Pilgrim and buy what you want.", "location": "Bramis Castle", "missable": true, "warning": "Her shop ends after this area." },
+        { "text": "With the Royal Key, go through the study and ramparts (kill two Ruiners) into the King's Bedroom; take the Swaddling Cloth and give it to her.", "location": "Bramis Castle", "missable": true, "warning": "Must be delivered BEFORE killing The Sundered Monarch." },
+        { "text": "Defeat The Sundered Monarch (the Perfume can briefly stun him), then talk to her atop the Throne Room stairs for her Ring and the trophy.", "location": "Bramis Castle (Throne Room)", "missable": false, "warning": null },
+        { "text": "Return to her old spot by the Vestige of the Bloody Pilgrim for Queen Sophesia's Catalyst.", "location": "Bramis Castle", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Killing The Sundered Monarch before handing over the Swaddling Cloth: she turns hostile on the King's Bedroom terrace"],
+      "confidence": "high"
+    },
+    {
+      "id": "andreas-of-ebb",
+      "npc": "Andreas of Ebb",
+      "title": "The Man Who Seeks the Lamp",
+      "summary": "A descendant of the hero Antanas covets your Umbral Lamp and keeps pushing you toward danger.",
+      "firstMeet": "Skyrest Bridge balcony past the tall archway (first hub visit)",
+      "rewards": "Fief Key + Map, Halting gesture, Andreas of Ebb's Sword/Ring/Sleeves (armour), Book of Lineage, Vestige Seed, 'Antanas' Legacy' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Talk to Andreas on the Skyrest balcony through the tall archway and exhaust his dialogue (he wants your lamp).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Beat The Congregator of Flesh, then talk to him near the Vestige of Ethryg for the Fief Key and Fief map (left on the ground there if you miss him).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "After killing the Spurned Progeny, read his Elegantly Penned Note at his old spot: he has gone to the Fief.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "In the Fief ice tunnel past the first miniboss (axe enemy with Ice Arcs), a voice drops a trap on you: dodge out of its radius, then pick up the Halting gesture beyond it.", "location": "Fief of the Chill Curse", "missable": false, "warning": "The trap kills you if you're inside its radius." },
+        { "text": "Back at Skyrest, find him in a sleeping-quarters alcove; he has lost his Book of Lineage.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "From the Pieta arena on the upper bridge (reached via the Upper Calrath shortcut), go straight past the fighting enemies and soulflay the open-door stigma on the left in the tower for the Book of Lineage. Give it to him; he offers his sword. Rest and he leaves.", "location": "Skyrest Bridge (upper) / Upper Calrath shortcut", "missable": false, "warning": "Refusing to return the book reportedly sours him; he then meets you in the Upper Calrath plaza instead." },
+        { "text": "Beat the main Lightreaper in Upper Calrath (summoning Andreas for it is optional). Leave the arena: he ambushes you in the next alley/corridor for the lamp. Defeat him and loot his gear ('Antanas' Legacy' trophy).", "location": "Upper Calrath", "missable": false, "warning": "The Andreas fight comes AFTER the Lightreaper, not during it. Isaac or Kukajin still need to be summoned for the Lightreaper itself if you're doing their quests." }
+      ],
+      "failConditions": ["Dying to the Fief trap just resets you; no permanent fail is documented"],
+      "confidence": "high"
+    },
+    {
+      "id": "paladin-isaac",
+      "npc": "Paladin Isaac",
+      "title": "The Paladin's Request",
+      "summary": "Follow the stigmas of a fallen paladin across Mournstead, lay his burden to rest, then fight beside him.",
+      "firstMeet": "Flayed Skin at a cliff edge right of the Lightreaper arena, below the Vestige of Ranik",
+      "rewards": "Wooden Dark Crusader Cross, Paladin set (sword/helm/armour/gauntlets/leggings), Paladin's Pendant, Radiantburst Parchment, Dark Crusader class (NG+), 'Vengeful Reflection' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Pick up the Flayed Skin at the cliff edge right of the first Lightreaper arena.", "location": "Defiled Sepulchre", "missable": false, "warning": "Do not kill the Lightreaper at any of its optional arenas." },
+        { "text": "From the Vestige of Sebastian go down the stairs, right at the broken bridge, cross the Umbral bone bridge and soulflay Isaac's stigma.", "location": "Lower Calrath", "missable": false, "warning": null },
+        { "text": "Soulflay the stigma next to the Vestige of Svornil (needs the Fief Key from Andreas).", "location": "Fief of the Chill Curse", "missable": false, "warning": null },
+        { "text": "After The Hollow Crow, take the ladders down, cross the broken bridge in Umbral and soulflay the stigma by the riverbed near the Vestige of Loash.", "location": "Fief of the Chill Curse", "missable": false, "warning": null },
+        { "text": "Buy the Pilgrim's Perch Key from Stomund, open the door past Blind Agatha, and from the Vestige of Dieter go left to the moth cliff; soulflay the stigma in Umbral.", "location": "Path of Devotion", "missable": false, "warning": null },
+        { "text": "Continue down the path, kill the archer, extend the bone bridge via tumor, and soulflay the arena stigma to fight Paladin's Burden.", "location": "Path of Devotion", "missable": false, "warning": null },
+        { "text": "Return to the Flayed Skin spot, use the Umbral-Tinged Flayed Skin and loot the Paladin set.", "location": "Defiled Sepulchre", "missable": false, "warning": null },
+        { "text": "Summon Isaac for the final Lightreaper fight and win.", "location": "Upper Calrath", "missable": true, "warning": "Entering or winning this fight without Isaac loses him. Using Isaac locks out Kukajin." }
+      ],
+      "failConditions": ["Killing the final Lightreaper without Isaac", "Starting the final Lightreaper fight before finishing the stigmas", "Using Kukajin there instead"],
+      "confidence": "high"
+    },
+    {
+      "id": "stomund-captains-journey",
+      "npc": "Stomund, Captain of the Fidelis",
+      "title": "A Captain's Journey",
+      "summary": "The Fidelis captain who sells the Pilgrim's Perch Key heads off to petition Judge Cleric and needs his order's banner restored.",
+      "firstMeet": "Skyrest Bridge, archway by the human-sized bell",
+      "rewards": "Pilgrim's Perch Key / Map of Belled Rise (shop), Stomund's Flail/Gauntlets/Armour/Shield, Banner of Our Immaculate Lady, 'Faithful' trophy",
+      "endingTie": null,
+      "steps": [
+        { "text": "Buy the Pilgrim's Perch Key from him at Skyrest Bridge.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "After Upper Calrath / Spurned Progeny he leaves a note; Eustace and Nathaniel say he went to the Manse.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "In the Manse, drop through the right archway past the courtyard, reveal the hidden door with the lamp, take the elevator to the flooded cellar and get the Damaged Standard.", "location": "Manse of the Hallowed Brothers", "missable": false, "warning": null },
+        { "text": "Talk to Stomund at the steps/gate to the Abbey.", "location": "Abbey of the Hallowed Sisters", "missable": false, "warning": null },
+        { "text": "Get the Tattered Banner: from the main altar go left up two flights of stairs to the outdoor courtyard, peer into Umbral to pass the gazebo gate, soulflay the Umbral Tumor (Saintly Quintessence), then kill the Abbess (Elite Abbess Ursula) that spawns behind you; she drops the banner.", "location": "Abbey of the Hallowed Sisters", "missable": false, "warning": null },
+        { "text": "Find him on the second-floor hallway (break crates) and give him both items; buy his stock.", "location": "Abbey of the Hallowed Sisters", "missable": true, "warning": "Do NOT enter The Empyrean (big door by the Vestige) before handing both items in." },
+        { "text": "In The Empyrean, past the Vestige of Iorelo, climb the stairs and loot his body on the banner at the right side of the landing (trophy).", "location": "The Empyrean", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Entering The Empyrean before delivering both banner pieces"],
+      "confidence": "high"
+    },
+    {
+      "id": "iron-wayfarer",
+      "npc": "The Iron Wayfarer (Harkyn)",
+      "title": "Guide to the Umbral Realm / His Final Stand",
+      "summary": "A brooding armoured stranger teaches Umbral tricks and seems to know more about the Rune of Adyr than he admits.",
+      "firstMeet": "Abandoned Redcopse village entrance (Vestige of Hannelore)",
+      "rewards": "Vestige Seed, Iron Wayfarer's Hammer, Rune of Adyr (from his boss fight), his armour (only if all dialogue exhausted), Harkyn's Umbral Parasite, 'The Last Step' trophy",
+      "endingTie": "Umbral (his parasite); Rune of Adyr also feeds Inferno",
+      "steps": [
+        { "text": "Talk to him at the Redcopse village entrance.", "location": "Abandoned Redcopse", "missable": true, "warning": "Exhaust dialogue at every meeting or his armour won't drop." },
+        { "text": "In the windmill cave before the first boss (Vestige of Marco the Axe): after the Emergence Effigy, take the ladder by a brazier and drop down; he's at the back and gives a Vestige Seed.", "location": "Abandoned Redcopse", "missable": true, "warning": null },
+        { "text": "Past the Vestige of Valade and the first village bonfire/shortcut, enter Umbral and find him in shallow water by an Umbral Flowerbed.", "location": "Forsaken Fen", "missable": true, "warning": null },
+        { "text": "Find him in Umbral on the right side of the main street near the Vestige of Lydia the Numb Witch.", "location": "Lower Calrath", "missable": true, "warning": "GamerGuides skips this meeting; Fextralife lists it. Check for him anyway." },
+        { "text": "After riding up from Sunless Skein, talk to him at the bottom of the stairs in the tunnel area and soulflay the nearby stigma.", "location": "Upper Calrath", "missable": true, "warning": null },
+        { "text": "After the second beacon, kill the roaming Skinstealer and talk to him in the doorway between two braziers; check the stigma.", "location": "Upper Calrath", "missable": true, "warning": null },
+        { "text": "Talk to him in Umbral at the overlook by the Vestige of Ferrers the Charred (needs the Pilgrim's Perch Key route).", "location": "Manse of the Hallowed Brothers", "missable": true, "warning": null },
+        { "text": "Take the Rune of Adyr from the altar in the Abbey's candle-lit room; the Rapturous Huntress of the Dusk drops in, he helps you, then runs off with the rune. (GamerGuides calls it the Mark of Adyr.)", "location": "Abbey of the Hallowed Sisters", "missable": false, "warning": "If he doesn't join the fight, an earlier meeting was missed and his armour won't drop." },
+        { "text": "Defeat him at the Bramis Castle gate in Upper Calrath for his Hammer, a Vestige Seed and the Rune of Adyr (plus armour if all dialogue was exhausted).", "location": "Upper Calrath (Bramis Castle gate)", "missable": false, "warning": null },
+        { "text": "(Umbral ending only) From the Vestige of Svornil climb to the upper road, pass the barricaded-gate ladder, enter Umbral and find his spirit on the cliff overlooking the beacon. Use the Withered Rune of Adyr on him for Harkyn's Umbral Parasite ('The Last Step') and insert it in the Skyrest column.", "location": "Fief of the Chill Curse", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Skipped meetings or dialogue = no armour (and he may not appear in the Huntress fight)", "Final step and trophy only on the Umbral ending path"],
+      "confidence": "high"
+    },
+    {
+      "id": "molhu-umbral",
+      "npc": "Molhu",
+      "title": "Molhu in the Umbral Realm",
+      "summary": "An Umbral High Priest hidden in a Skyrest side chamber upgrades your lamp and trades boss Remembrances.",
+      "firstMeet": "Skyrest Bridge side chamber left of the Main Hall (visible only in Umbral)",
+      "rewards": "Lamp upgrades (Antediluvian Chisel), Umbral Eye sockets, expanded shop, Remembrance boss gear for Umbral Scourings",
+      "endingTie": "Umbral",
+      "steps": [
+        { "text": "Climb the stairs left of the Main Hall until your lamp reacts; raise the lamp/enter Umbral to speak with him.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Bring Antediluvian Chisels to upgrade the lamp (more Soulflay charges, Umbral Eye sockets, Dread resistance). He also sells Vestige Seeds, Moths and Umbral Orbs.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Past the Vestige of Blind Agatha and the cavern lake, go back outside and down to a platform of corpses; soulflay the Umbral Belly there for the Bowl of Revelations (some guides describe it as a glowing statue).", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Give him the Bowl to unlock 'Offer Remembrance' and extra stock (including the Umbral Scouring Clump needed for Dunmire's Mother's Lull visit).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Trade boss Remembrances plus Umbral Scourings for boss weapons/spells.", "location": "Skyrest Bridge", "missable": false, "warning": "Remembrances don't carry into NG+." },
+        { "text": "(Umbral ending) Insert each Umbral Parasite in the open column at Skyrest and talk to him for the next target. After the last one (Elianne's, from Pieta) he uses a final seedpod on himself and dies, opening the last platform in Mother's Lull.", "location": "Skyrest Bridge", "missable": false, "warning": "Killing NPCs on this route locks their quests." }
+      ],
+      "failConditions": ["None for his services; he dies at the end of the Umbral ending route"],
+      "confidence": "high"
+    },
+    {
+      "id": "pieta-renewal",
+      "npc": "Pieta",
+      "title": "Pieta's Renewal",
+      "summary": "Revived after her boss fight, Pieta strengthens your Sanguinarix and shares her faith in Orius as you progress.",
+      "firstMeet": "Skyrest Bridge Main Hall after defeating Pieta, She of Blessed Renewal",
+      "rewards": "Sanguinarix upgrades for Saintly Quintessence; dialogue/lore; Odd Stone reactions",
+      "endingTie": "Radiant (ally); Umbral (she must be confronted)",
+      "steps": [
+        { "text": "Beat Pieta, She of Blessed Renewal on the bridge; a remnant of her appears at the Umbral gate in front of Skyrest.", "location": "Skyrest Bridge (exterior)", "missable": false, "warning": null },
+        { "text": "Find her alive in the Main Hall near the Vestige of Ethryg (behind/beside Dunmire) and exhaust her dialogue.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Give her Saintly Quintessences to upgrade the Sanguinarix (first upgrades cost 1, later ones more; each adds charges and healing).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Return after major progress to exhaust new dialogue: the Descriers of the Dawn, Saint Latimer, the boy at the bottom of the mine, then the Abbey.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Optionally give her an Odd Stone for a memory about her orphanage (dialogue only).", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "(Umbral ending only) After inserting Harkyn's parasite and getting your target from Molhu, soulflay Pieta in the hub to fight Elianne the Starved in Mother's Lull; insert Elianne's parasite in the Skyrest column.", "location": "Skyrest Bridge / Revelation Depths (Mother's Lull)", "missable": false, "warning": "This ends her Sanguinarix service for the playthrough. Upgrade first." }
+      ],
+      "failConditions": ["Soulflaying her on the Umbral route turns her into the Elianne boss and removes her services"],
+      "confidence": "medium"
+    },
+    {
+      "id": "iselle-cleric-mind",
+      "npc": "Iselle",
+      "title": "Inside the Cleric's Mind",
+      "summary": "A gentle figure tending a garden inside Judge Cleric's mind. Reaching her is the climax of the Inferno route.",
+      "firstMeet": "Inside Judge Cleric's mind (The Empyrean, by the beacon)",
+      "rewards": "Crown of Flowers, Iselle's Garb/Bandages/Skirt, 'Lord of the Risen' trophy",
+      "endingTie": "Inferno",
+      "steps": [
+        { "text": "Throughout the run, beat the beacon bosses (The Hushed Saint, Spurned Progeny, The Hollow Crow, Tancred/Reinhold, Judge Cleric) but do NOT cleanse any beacon.", "location": null, "missable": true, "warning": "Cleansing even one beacon locks out this ending (and Damarose's quest)." },
+        { "text": "Take the Rune of Adyr from the altar in the Abbey's candle-lit room (Rapturous Huntress fight). If the Iron Wayfarer steals it, beat him at the Bramis Castle gate to get it back.", "location": "Abbey of the Hallowed Sisters / Upper Calrath", "missable": false, "warning": "Don't give the Rune of Adyr to the remnant in Mother's Lull; that blocks the Inferno ending." },
+        { "text": "Defeat The Sundered Monarch, climb the stairs behind the throne and offer the rune to the effigy of Adyr for the Empowered Rune of Adyr.", "location": "Bramis Castle (Throne Room)", "missable": false, "warning": null },
+        { "text": "Use the Empowered Rune at all five beacons (Fextralife order: Forsaken Fen, Upper Calrath, Fief of the Chill Curse, Tower of Penance, The Empyrean).", "location": null, "missable": false, "warning": null },
+        { "text": "At The Empyrean beacon, interact with Judge Cleric's weakened true form (defeat her first if you haven't) to enter her mind; walk to Iselle in her garden and use the Empowered Rune on her ('Lord of the Risen' trophy, Iselle's gear, Lord class for NG+).", "location": "The Empyrean (Judge Cleric's mind)", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Cleansing any beacon normally", "Giving the Rune of Adyr to the Mother's Lull remnant"],
+      "confidence": "high"
+    },
+    {
+      "id": "bucketlord-way-of-the-bucket",
+      "npc": "Bucketlord",
+      "title": "The Way of the Bucket",
+      "summary": "An escaped prisoner with a bucket on his head wants proof of Bucketlord pride, collected from bosses four at a time.",
+      "firstMeet": "Behind bars up the ladder from the Vestige of Chabui (Pilgrim's Perch side of Skyrest)",
+      "rewards": "Bucketlord's Salute gesture, Bucketlord Shoes, Bucketlord Helm, Gilded Bucket",
+      "endingTie": null,
+      "steps": [
+        { "text": "Near the Vestige of Chabui, climb the left wooden stairs and smash boxes on a lower platform for the Bucketlord's Salute.", "location": "Skyrest Bridge / Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Climb the ladder opposite the Vestige of Chabui, follow the narrow path and use the lamp to pass the barred window. Talk to him, equip the Broken Bucket (found in the same spot), perform Greeting, Pointing Downward, then Bucketlord's Salute, and talk again.", "location": "Pilgrim's Perch (near Delyth's arena)", "missable": false, "warning": null },
+        { "text": "Collect Pride of the Bucketlords from 12 boss/miniboss arenas (already-killed bosses leave it in their arena): Scourged Sister Delyth, Gentle Gaverus, Sacred Resonance of Tenacity, Crimson Rector Percival, Ruiner (Fitzroy's Gorge), Infernal Enchantress, Skinstealer, Kinrangr Guardian Folard, Griefbound Rowena, Abiding Defenders, Carrion Knight (Tower of Penance), Abbess Ursula.", "location": null, "missable": true, "warning": "Never carry more than 4 Prides at once or the quest fails for this playthrough." },
+        { "text": "Hand in 4 Prides for the Bucketlord Shoes.", "location": "Pilgrim's Perch (Bucketlord)", "missable": false, "warning": null },
+        { "text": "Hand in 4 more for the Bucketlord Helm.", "location": "Pilgrim's Perch (Bucketlord)", "missable": false, "warning": null },
+        { "text": "Hand in the last 4 (he hints at gold amid flames). From the Vestige of Lydia the Numb Witch, drop past the fire traps to the burning-tree clearing where the first Ruiner fought you, climb the short stairs by the Vestige seedbed and go through the newly opened door for the Gilded Bucket.", "location": "Lower Calrath", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Holding more than 4 Prides of the Bucketlords at once"],
+      "confidence": "high"
+    },
+    {
+      "id": "forlorn-hound",
+      "npc": "Forlorn Hound",
+      "title": "Rescue the Hound",
+      "summary": "A hound that served the Mistress of Hounds finds a new home after her defeat.",
+      "firstMeet": "Gentle Gaverus' arena, Pilgrim's Perch",
+      "rewards": "Petting interaction; since v1.7 it unlocks the Hallowed Sentinel Hound as a summonable boss helper (barks to heal you at low HP, long cooldown)",
+      "endingTie": null,
+      "steps": [
+        { "text": "Defeat Gentle Gaverus, Mistress of Hounds (in the arena down the elevator from the Vestige of Blind Agatha).", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Return to Skyrest Bridge. If the hound isn't there yet, keep progressing: Fextralife's route has you give Dunmire the Book of Sin and buy the Pilgrim's Perch Key from Stomund first.", "location": "Skyrest Bridge", "missable": false, "warning": "Some players report it not appearing right away; it seems tied to story progress." },
+        { "text": "Find it lying in an alcove in front of the Shrine of Orius (sleeping-quarters side), approach its head and pet it.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "(v1.7+) Beckon it at boss doors as an NPC helper.", "location": null, "missable": false, "warning": null }
+      ],
+      "failConditions": ["None documented"],
+      "confidence": "medium"
+    },
+    {
+      "id": "trial-radiant-spirit",
+      "npc": "Illuminator Aubrey (spirit shrine)",
+      "title": "Trial of the Three Spirits: Radiant",
+      "summary": "Use a flickering flail and Radiant Weapon to illuminate set numbers of enemies at six statues to earn a Radiant armour set.",
+      "firstMeet": "Tancred's arena jail cell, Tower of Penance",
+      "rewards": "Illuminator Aubrey's (Radiant) armour set (helm, armour, gauntlets, leggings) and Waxen armour shader",
+      "endingTie": null,
+      "steps": [
+        { "text": "Learn the Orian Vow of Protection gesture at the Shrine of Orius and (per GamesFuze) buy the Radiant Weapon spell from Dunmire.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Beat Tancred, then use Tancred's Key on the cell to the right of his shrine for the Flickering Flail.", "location": "Tower of Penance", "missable": false, "warning": "Every trial kill must be a final blow with the Flickering Flail (GamesFuze: with Radiant Weapon active). Rest at an Umbral Flowerbed to respawn targets." },
+        { "text": "Statue 1: gesture at the candlelit hooded statue on the path to Tancred's arena; kill 5 Carrion Knights in the tower, then return to it.", "location": "Tower of Penance", "missable": false, "warning": null },
+        { "text": "Statue 2: gesture at the tall statue in the room where you get Abbot Vernoff's Key; kill 10 Crimson Rectors, then return.", "location": "Manse of the Hallowed Brothers", "missable": false, "warning": null },
+        { "text": "Statue 3: from the Abiding Defender arena take the right stairs to the tree courtyard, go up the slope and right to the drainage room with hanging lamps and praying Penitents; kill 10 Holy Bulwarks, then return.", "location": "Manse of the Hallowed Brothers", "missable": false, "warning": null },
+        { "text": "Statue 4: from the Vestige of Blind Agatha go through the belled iron door (Pilgrim's Perch Key) to the wooden platforms; kill 10 Ardent Penitents, then return.", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Statue 5: climb the ladder opposite the Vestige of Chabui and drop into Scourged Sister Delyth's arena; gesture at the shrine by two praying Penitents and kill 15 Avowed, then return.", "location": "Pilgrim's Perch", "missable": false, "warning": null },
+        { "text": "Statue 6: at Belled Rise, in the room with a dead Pureblade on a throne, gesture and kill 10 Pureblades (farm in the Abbey, Path of Devotion or Manse), then return for the final clue.", "location": "Pilgrim's Perch (Belled Rise)", "missable": false, "warning": null },
+        { "text": "From the Abiding Defender arena, go up past the courtyard tree, through the round building, turn right and use the lamp to cross to a grassy path leading to Byron's stigma. Enter the hole in the wall beside it (Umbral cell door), kill the Abbess and two Abiding Defenders, and loot the set behind Aubrey's shrine.", "location": "Manse of the Hallowed Brothers", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Kills not dealt with the Flickering Flail don't count"],
+      "confidence": "high"
+    },
+    {
+      "id": "trial-rhogar-spirit",
+      "npc": "General Engstrom (spirit tree)",
+      "title": "Trial of the Three Spirits: Rhogar",
+      "summary": "Strike five red hands with a thrown ordnance and perform rites at a tree to summon a Rhogar general.",
+      "firstMeet": "Giant tree in a Lightreaper arena: Fitzroy's Gorge from the Vestige of Betrayed Eliard per Fextralife; 100pGuides reaches it from the Vestige of Sebastian (Lower Calrath depot)",
+      "rewards": "General Engstrom's (Rhogar) armour set, 8 Umbral Scourings; Judgement and Punishment hammers via Laughter gesture",
+      "endingTie": null,
+      "steps": [
+        { "text": "Collect three gestures: Crimson Ritual Fervour (bloody Shrine of Adyr near the Vestige of Betrayed Eliard), Laughter (from Damarose at the Shrine of Adyr) and Pledge to Adyr (right of the broken catapult by the hanging-bodies tree in Upper Calrath).", "location": "Fitzroy's Gorge / Upper Calrath", "missable": true, "warning": "Laughter comes from Damarose; cleansing a beacon before getting it makes her hostile." },
+        { "text": "Perform Pledge to Adyr at the giant tree in the Lightreaper arena (from the Vestige of Betrayed Eliard: down the path, over the bridge, through two gates; some guides route via the Vestige of Sebastian in Lower Calrath).", "location": "Fitzroy's Gorge (some guides: Lower Calrath)", "missable": false, "warning": null },
+        { "text": "Hand 1: from the Vestige of Svornil climb to the upper road, follow it past the wrecked carriages and use the ladder by the barricaded gate; the Wintry Ordnance lies by the gate and the first burning hand hangs in the tree above. Throw an Ordnance at it.", "location": "Fief of the Chill Curse", "missable": false, "warning": null },
+        { "text": "Hand 2: Fextralife puts it above a headless statue reached through the tunnel left of the bridge below the Vestige of Betrayed Eliard (Umbral, jump the gap, pass the gate). 100pGuides instead says a tree at the bottom of the cliffside hill near the Vestige of the Pale Butcher (Shuja Hamlet).", "location": "Fitzroy's Gorge (or Forsaken Fen/Shuja Hamlet)", "missable": false, "warning": null },
+        { "text": "Hand 3: tree in the Upper Calrath courtyard near the Noblewoman set and the Skyrest shortcut (a Skinstealer roams here).", "location": "Upper Calrath", "missable": false, "warning": null },
+        { "text": "Hand 4: from the Vestige of the Bloody Pilgrim pass the spiral stairs, enter Umbral to walk through the flames, cross the dining hall and go outside; the hand hangs from a vine on a broken wall.", "location": "Bramis Castle", "missable": false, "warning": null },
+        { "text": "Hand 5: with the Sunless Skein Key, go from the Vestige of Hooded Antulli through the key door, follow the tracks, pass the lava pool and climb the building/tower on the right; the hand is in a tree.", "location": "Sunless Skein", "missable": false, "warning": null },
+        { "text": "Return to the giant tree, perform Crimson Ritual Fervour and defeat General Engstrom for his set; then perform Laughter at the tree for his hammers.", "location": "Fitzroy's Gorge (some guides: Lower Calrath)", "missable": false, "warning": null }
+      ],
+      "failConditions": ["Missing Damarose's Laughter gesture blocks only the weapon reward"],
+      "confidence": "medium"
+    },
+    {
+      "id": "herald-of-the-maw",
+      "npc": "Umbral Shrine (Herald of the Maw)",
+      "title": "Herald of the Maw (Umbral spirit trial)",
+      "summary": "Solve a brazier note puzzle in Revelation Depths to unlock an Umbral heavy armour set.",
+      "firstMeet": "Umbral Shrine near the Vestige of Catrin, Revelation Depths",
+      "rewards": "Herald of the Maw set, Horned Skull",
+      "endingTie": null,
+      "steps": [
+        { "text": "Get the Putrid Mother's Embrace gesture from the Shrine of the Putrid Mother.", "location": "Skyrest Bridge", "missable": false, "warning": null },
+        { "text": "Reach the Umbral Shrine: from the Vestige of Catrin take the elevator shortcut, or follow the tracks, drop down the ladder to the planks, go through the next tunnel, right over the bridge, keep right, drop down and head northeast.", "location": "Revelation Depths", "missable": false, "warning": null },
+        { "text": "Perform the gesture at the shrine to hear three notes. Brazier pitch is shown by the statue's bowl: over the head = high, chest/knees = medium, lap = low.", "location": "Revelation Depths", "missable": false, "warning": null },
+        { "text": "Set 1: light Low, Medium, High at the three braziers next to the shrine. Return to the shrine.", "location": "Revelation Depths", "missable": false, "warning": "A wrong brazier goes out and that set restarts. Decoy braziers exist." },
+        { "text": "Set 2: light Medium, Medium, Low at the braziers mid-area beside the shortcut. Return to the shrine.", "location": "Revelation Depths", "missable": false, "warning": null },
+        { "text": "Set 3: light High, Low, Medium around the ladder down from the gargoyles; music plays when all three sets are done.", "location": "Revelation Depths", "missable": false, "warning": null },
+        { "text": "Go to Harrower Dervla's arena (Vestige of Lost Berescu), enter Umbral and soulflay the Umbral Belly in the giant skeleton's mouth for the set and the Horned Skull.", "location": "Revelation Depths", "missable": false, "warning": "Fextralife notes some players are bugged out of the reward." }
+      ],
+      "failConditions": ["Reported bug can block the reward; no known fix"],
+      "confidence": "medium"
+    }
+  ]
+}
+</script>
+<script type="application/json" id="ed">{
+    "sources":  [
+                    "https://thelordsofthefallen.wiki.fextralife.com/Ending",
+                    "https://thelordsofthefallen.wiki.fextralife.com/The+Iron+Wayfarer",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Harkyn\u0027s+Umbral+Parasite",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Rune+of+Adyr",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Bramis+Castle",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Molhu",
+                    "https://powerpyx.com/?p=219582",
+                    "https://www.powerpyx.com/lords-of-the-fallen-2023-all-side-quests-walkthrough/",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/umbral-ending/z811024",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/adyr-ending/z511111",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/radiance-ending/z411110",
+                    "https://gameranx.com/features/id/480427/article/lords-of-the-fallen-how-to-unlock-the-umbral-ending-secret-guide/",
+                    "https://steamcommunity.com/app/1501750/discussions/0/3948029052452401379",
+                    "https://gematsu.com/2024/04/lords-of-the-fallen-version-1-5-update-master-of-fate-now-available",
+                    "https://news.xbox.com/en-us/2024/04/26/lords-of-the-fallen-update-roguelike/"
+                ],
+    "endings":  [
+                    {
+                        "id":  "radiance",
+                        "name":  "Radiance (Orius / \u0027good\u0027 ending)",
+                        "summary":  "The default path: purify Mournstead\u0027s beacons and confront the demon god directly.",
+                        "steps":  [
+                                      {
+                                          "text":  "Cleanse your 1st beacon: beat its Colossal Sentinel and choose to cleanse it. All five must be cleansed, in any order.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  "Cleansing the first beacon commits you to this ending and permanently closes Inferno and Umbral (and fails Damarose\u0027s quest)."
+                                      },
+                                      {
+                                          "text":  "Cleanse your 2nd beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 3rd beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 4th beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 5th beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Do not trade the Rune of Adyr to the friendly Remnant in Mother\u0027s Lull (the Withered Rune swap is Umbral-only).",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Receiving the Withered Rune of Adyr blocks Radiance."
+                                      },
+                                      {
+                                          "text":  "Travel to the Bramis Castle gate and defeat The Iron Wayfarer, who drops the Rune of Adyr if he took it earlier. With all beacons cleansed, the gate can be opened.",
+                                          "location":  "Upper Calrath / Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "If Damarose the Marked is still alive, she confronts you at the castle gatehouse as a boss. Defeat her to continue.",
+                                          "location":  "Bramis Castle gatehouse",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Push through the castle and defeat The Sundered Monarch in the throne room.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Speak to the Effigy of Adyr and pick the option to enter the Rhogar realm.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Defeat Adyr, the Bereft Exile to see the ending (trophy \u0027In Light We Walk\u0027, unlocks the Radiant Purifier NG+ class).",
+                                          "location":  "Rhogar realm",
+                                          "missable":  false,
+                                          "warning":  null
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Getting the Withered Rune of Adyr from the Remnant in Mother\u0027s Lull",
+                                         "Leaving any beacon uncleansed (the castle gate will not open on this route)"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked"
+                                          ],
+                        "confidence":  "high"
+                    },
+                    {
+                        "id":  "inferno",
+                        "name":  "Inferno (Adyr / \u0027evil\u0027 ending)",
+                        "summary":  "Side with the demon god and use his power to overload the beacons.",
+                        "steps":  [
+                                      {
+                                          "text":  "Defeat every Colossal Sentinel but never choose to cleanse any beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  true,
+                                          "warning":  "Cleansing even one beacon locks you into Radiance."
+                                      },
+                                      {
+                                          "text":  "Take the Rune of Adyr from the altar in the Abbey. Picking it up starts the Rapturous Huntress of the Dusk fight.",
+                                          "location":  "Abbey of the Hallowed Sisters",
+                                          "missable":  false,
+                                          "warning":  "Do not hand the rune to the Remnant in Mother\u0027s Lull."
+                                      },
+                                      {
+                                          "text":  "If The Iron Wayfarer walked off with the rune, defeat him at the Bramis Castle gate to recover it.",
+                                          "location":  "Upper Calrath / Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Open the castle gate without having cleansed a beacon. A cutscene plays and your Dark Crusader Rosary becomes broken.",
+                                          "location":  "Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  "Entering the castle this way locks you into Inferno, so Umbral becomes impossible."
+                                      },
+                                      {
+                                          "text":  "Defeat The Sundered Monarch.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Interact with the Effigy of Adyr to turn your rune into the Empowered Rune of Adyr.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 1st beacon with the Empowered Rune. All five must be overloaded. Leaving The Empyrean for last is the smoothest order.",
+                                          "location":  "All five beacon sites",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 2nd beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 3rd beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 4th beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 5th beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "If you haven\u0027t already, defeat Judge Cleric, the Radiant Sentinel. Then use the Empowered Rune on her true form near The Empyrean beacon to enter her mind.",
+                                          "location":  "The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Speak to Iselle while holding the Empowered Rune to trigger the ending (trophy \u0027Lord of the Risen\u0027, unlocks the Lord NG+ class).",
+                                          "location":  "Judge Cleric\u0027s mind",
+                                          "missable":  false,
+                                          "warning":  null
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Cleansing any beacon",
+                                         "Getting the Withered Rune of Adyr from the Remnant in Mother\u0027s Lull"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked",
+                                              "Judge Cleric / Iselle"
+                                          ],
+                        "confidence":  "high"
+                    },
+                    {
+                        "id":  "umbral",
+                        "name":  "Umbral (secret ending)",
+                        "summary":  "Serve the Umbral realm by feeding its Mother, at the cost of several allies\u0027 lives.",
+                        "steps":  [
+                                      {
+                                          "text":  "Never cleanse a beacon at any point.",
+                                          "location":  null,
+                                          "missable":  true,
+                                          "warning":  "One cleansed beacon ends this route."
+                                      },
+                                      {
+                                          "text":  "Exhaust The Iron Wayfarer\u0027s dialogue at every encounter and view his Umbral stigmas. He appears at Redcopse, the windmill cave, Lower Calrath (Umbral), the Upper Calrath stairs and interior, and the cliff at the Vestige of Ferrers.",
+                                          "location":  "Redcopse, Lower Calrath, Upper Calrath",
+                                          "missable":  true,
+                                          "warning":  "His parasite is required later. Some players report that killing The Hushed Saint before speaking with him removes him (unverified)."
+                                      },
+                                      {
+                                          "text":  "Free Gerlinde with the Prison Key so she moves to Skyrest Bridge. Keep Damarose alive and talk to her at each stop along her path.",
+                                          "location":  "Pilgrim\u0027s Perch / Skyrest Bridge",
+                                          "missable":  true,
+                                          "warning":  "Both must be alive to be sacrificed later."
+                                      },
+                                      {
+                                          "text":  "Defeat Harrower Dervla and The Unbroken Promise, then find the strange well/altar in that arena.",
+                                          "location":  "Revelation Depths",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Buy the Umbral Scouring Clump from Molhu (paid in Umbral Scourings) and use it at the well to reach Mother\u0027s Lull.",
+                                          "location":  "Skyrest Bridge (Umbral) -\u003e Revelation Depths",
+                                          "missable":  false,
+                                          "warning":  "Finish Molhu\u0027s Bowl of Revelations quest early so his Remembrance shop is open before he dies."
+                                      },
+                                      {
+                                          "text":  "Take Damarose\u0027s Seedpod from the friendly Remnant and use it on Damarose, which kills her. Platform 1 appears.",
+                                          "location":  "Mother\u0027s Lull / Pilgrim\u0027s Perch or Shrine of Adyr",
+                                          "missable":  false,
+                                          "warning":  "Buy what you need from Damarose first. Her death is permanent this run."
+                                      },
+                                      {
+                                          "text":  "Collect Gerlinde\u0027s Seedpod and use it on Gerlinde, which kills her. Platform 2 appears.",
+                                          "location":  "Mother\u0027s Lull / Skyrest Bridge",
+                                          "missable":  false,
+                                          "warning":  "Gerlinde\u0027s upgrades and rune socketing end here. Upgrade gear first, or deliver all three Rune Tablets (the last one to Sparky) so another smith is available."
+                                      },
+                                      {
+                                          "text":  "Defeat The Lightreaper at any of his encounters (e.g. the Colossal Sentinel before the castle gate). Place The Lightreaper\u0027s Umbral Parasite in the open column in Molhu\u0027s room.",
+                                          "location":  "Upper Calrath / Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  "Killing him at his optional spots fails Isaac\u0027s quest."
+                                      },
+                                      {
+                                          "text":  "Get the Rune of Adyr at the Abbey, but do NOT use it on the castle gate.",
+                                          "location":  "Abbey of the Hallowed Sisters",
+                                          "missable":  true,
+                                          "warning":  "Opening the rooted castle door with the normal Rune locks you into Inferno."
+                                      },
+                                      {
+                                          "text":  "If The Iron Wayfarer took the rune, defeat him at the castle gate and take it back. Do not open the gate behind him yet.",
+                                          "location":  "Bramis Castle gate",
+                                          "missable":  true,
+                                          "warning":  "Do not enter the castle while holding the normal Rune."
+                                      },
+                                      {
+                                          "text":  "Trade the Rune of Adyr to the Remnant for the Withered Rune of Adyr and Melchior\u0027s Seedpod.",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Point of no return: Radiance and Inferno close for good."
+                                      },
+                                      {
+                                          "text":  "Open the castle gate with the Withered Rune and defeat The Sundered Monarch. Then use Melchior\u0027s Seedpod on his body above Adyr\u0027s effigy. Platform 3 appears.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "In the Umbral realm, find The Iron Wayfarer on a snowy ledge above the beacon tower. Use the Withered Rune on him to get Harkyn\u0027s Umbral Parasite (trophy \u0027The Last Step\u0027).",
+                                          "location":  "Fief of the Chill Curse (from Vestige of Svornil)",
+                                          "missable":  false,
+                                          "warning":  "Guides place him here after the gate fight. If you never fought him at the gate, one guide says he may be wherever he was last seen."
+                                      },
+                                      {
+                                          "text":  "Put Harkyn\u0027s Parasite in Molhu\u0027s column and talk to Molhu in the Umbral realm to learn the final target. Then rest once.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Talk to Pieta and choose to soulflay her, then defeat Elianne the Starved for her Umbral Parasite. Soulflay Elianne\u0027s stigma for her Remembrance.",
+                                          "location":  "Skyrest Bridge",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Last chance: buy all remaining Remembrance gear and Molhu\u0027s stock before the next step.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  true,
+                                          "warning":  "Molhu dies in the next step."
+                                      },
+                                      {
+                                          "text":  "Insert Elianne\u0027s Parasite, then speak to Molhu and pick \u0027Enter Mother\u0027s Lull\u0027. He sacrifices himself to create platform 4.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cross all four platforms in Mother\u0027s Lull and interact with the giant figure at the end (trophy \u0027Back to the Void\u0027, unlocks the Putrid Child NG+ class).",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Some players report a crash here. One suggested fix is to unequip cosmetic items first."
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Cleansing any beacon",
+                                         "Opening the Bramis Castle gate with the normal Rune of Adyr",
+                                         "Damarose, Gerlinde, Molhu or The Iron Wayfarer dying some other way before their step",
+                                         "Skipping The Iron Wayfarer\u0027s encounters, which are needed for Harkyn\u0027s parasite"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked",
+                                              "Gerlinde",
+                                              "Molhu",
+                                              "Pieta",
+                                              "Melchior",
+                                              "Sparky"
+                                          ],
+                        "confidence":  "medium"
+                    }
+                ],
+    "missables":  [
+                      {
+                          "text":  "Cleansing the first beacon is the main ending fork. It commits you to Radiance and turns Damarose hostile.",
+                          "affects":  "Inferno, Umbral, Damarose the Marked"
+                      },
+                      {
+                          "text":  "Opening the Bramis Castle gate with no beacon cleansed and the normal Rune in hand locks you into Inferno.",
+                          "affects":  "Umbral, Radiance"
+                      },
+                      {
+                          "text":  "Giving the Rune of Adyr to the Remnant in Mother\u0027s Lull (for the Withered Rune) is permanent.",
+                          "affects":  "Radiance, Inferno"
+                      },
+                      {
+                          "text":  "Damarose\u0027s quest only completes on the Inferno route. Her last shop stop is in Bramis Castle before The Sundered Monarch.",
+                          "affects":  "Damarose the Marked, Inferno"
+                      },
+                      {
+                          "text":  "The Umbral route kills Damarose, Gerlinde and Molhu. Buy their stock and finish upgrades first.",
+                          "affects":  "Umbral, Gerlinde, Molhu, Damarose the Marked"
+                      },
+                      {
+                          "text":  "Taking the elevator up to Upper Calrath after the Skinstealer boss before finishing Byron\u0027s steps fails his quest.",
+                          "affects":  "Byron"
+                      },
+                      {
+                          "text":  "Drustan\u0027s quest fails if you open the Fief of the Chill Curse door before talking to him in Fitzroy\u0027s Gorge and Lower Calrath. It also fails if you don\u0027t light the campfire after talking to him in the Fief.",
+                          "affects":  "Drustan"
+                      },
+                      {
+                          "text":  "Kukajin\u0027s and Isaac\u0027s quests can\u0027t both be done in one playthrough. Refusing to pay Kukajin turns her hostile.",
+                          "affects":  "Kukajin, Isaac"
+                      },
+                      {
+                          "text":  "Killing The Lightreaper in his optional encounters fails Isaac\u0027s quest. Kukajin\u0027s quest needs you to die once during the Upper Calrath Lightreaper fight.",
+                          "affects":  "Isaac, Kukajin"
+                      },
+                      {
+                          "text":  "Using the big door to The Empyrean next to the Vestige before turning in Stomund\u0027s banner items fails his quest.",
+                          "affects":  "Stomund"
+                      },
+                      {
+                          "text":  "Give the third Rune Tablet to Sparky, not Gerlinde. That also leaves you a smith if Gerlinde dies.",
+                          "affects":  "Sparky, Gerlinde, Umbral"
+                      },
+                      {
+                          "text":  "Sophesia\u0027s quest branches on the Swaddling Cloth. Give it to her before The Sundered Monarch for the peaceful end, or keep it to fight her instead.",
+                          "affects":  "Sophesia"
+                      },
+                      {
+                          "text":  "Community claim: killing The Hushed Saint before meeting The Iron Wayfarer at the right points makes him disappear.",
+                          "affects":  "The Iron Wayfarer, Umbral"
+                      },
+                      {
+                          "text":  "Get the Bowl of Revelations to Molhu early. Boss Remembrance gear can\u0027t be bought after he dies.",
+                          "affects":  "Molhu, Umbral"
+                      },
+                      {
+                          "text":  "Thehk-Ihir\u0027s last shop stop is the Abbey of the Hallowed Sisters, and finishing his quest requires Judge Cleric to be dead.",
+                          "affects":  "Thehk-Ihir"
+                      }
+                  ],
+    "tips":  [
+                 "There\u0027s one autosave and no manual saves. Back up your save (cloud or local copy) before cleansing beacons, opening the castle gate, trading the Rune and sacrificing NPCs.",
+                 "Rest at a Vestige or reload the area to move NPCs to their next spot (Sophesia, Andreas, Byron, Kukajin, Molhu after each parasite).",
+                 "Check Skyrest Bridge after every major boss. Most NPCs return there to talk, collect payment or hand out rewards.",
+                 "Talk to every NPC until their lines repeat. Some quests, such as The Iron Wayfarer\u0027s, only count if every conversation was exhausted.",
+                 "Check the Umbral realm too. Molhu, some Iron Wayfarer encounters and many quest stigmas only appear there.",
+                 "Each playthrough gets one ending, so use NG+ for the others. Umbral and Inferno both need zero cleansed beacons, so play them before a Radiance run.",
+                 "Buy unique items from any NPC who might die or leave. Their stock doesn\u0027t move to other merchants.",
+                 "The v1.5 \u0027Master of Fate\u0027 update adds the Advanced Game Modifier System (randomizers, permadeath and more), unlocked after one completion. No changes to ending requirements were reported."
+             ]
+}</script>
+<script>
+{
+const Q=JSON.parse(document.getElementById('qd').textContent);
+const E=JSON.parse(document.getElementById('ed').textContent);
+const KEY='lotf-quest-tracker-v1';
+const items=[...Q.quests.map(q=>({...q,k:'q:'+q.id,kind:'q'})),...E.endings.map(e=>({...e,npc:'Ending',title:e.name,k:'e:'+e.id,kind:'e'}))];
+const byK=Object.fromEntries(items.map(i=>[i.k,i]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newProf=n=>({name:n,done:{},failed:{},shown:{},open:{},notes:{}});
+const blank=()=>({cur:'p1',spoil:'next',filter:'all',profiles:{p1:newProf('Playthrough 1')}});
+const valid=s=>s&&s.profiles&&s.profiles[s.cur];
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const P=()=>S.profiles[S.cur];
+let q='';
+const tone=it=>{const n=(it.name||'').toLowerCase();return n.includes('radian')?'var(--ra)':n.includes('inferno')?'var(--in)':n.includes('umbral')?'var(--um)':'var(--um)'};
+const cnt=it=>it.steps.reduce((a,_,i)=>a+(P().done[it.k+'#'+i]?1:0),0);
+const status=it=>P().failed[it.k]?'failed':(n=>n===0?'new':n>=it.steps.length?'done':'active')(cnt(it));
+const LBL={new:'Not started',active:'In progress',done:'Complete',failed:'Failed'};
+const ring=(it,sz)=>{const p=it.steps.length?cnt(it)/it.steps.length:0,r=20,c=2*Math.PI*r,col=P().failed[it.k]?'var(--in)':it.kind==='e'?tone(it):'var(--um)';
+  return `<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="${r}" fill="none" stroke="var(--track)" stroke-width="5"/><circle cx="25" cy="25" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 25 25)" style="transition:stroke-dasharray .4s"/>${p>=1&&!P().failed[it.k]?`<path d="M17 25l6 6 10-12" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="25" y="30" text-anchor="middle" font-size="13" font-family="Alegreya Sans,sans-serif" fill="var(--ink)">${cnt(it)}/${it.steps.length}</text>`}</svg>`};
+const FIL=[['all','All'],['active','In progress'],['new','Not started'],['done','Complete'],['failed','Failed'],['miss','Has missables']];
+const match=it=>{
+  const st=status(it),f=S.filter;
+  if(f==='miss'){if(!it.steps.some(s=>s.missable))return false}else if(f!=='all'&&f!==st)return false;
+  if(!q)return true;
+  return [it.npc,it.title,it.firstMeet,it.rewards,...it.steps.map(s=>s.text+' '+(s.location||''))].join(' ').toLowerCase().includes(q);
+};
+function card(it){
+  const st=status(it),p=P(),reveal=S.spoil==='all'||p.shown[it.k]||!!q;
+  const next=it.steps.findIndex((_,i)=>!p.done[it.k+'#'+i]);
+  let hid=0;
+  const steps=it.steps.map((s,i)=>{
+    const id=it.k+'#'+i,d=!!p.done[id],veil=!reveal&&next>=0&&i>next;if(veil)hid++;
+    const cid='c-'+it.kind+'-'+it.id+'-'+i;
+    return `<li class="step${d?' ck':''}${i===next&&st!=='failed'?' next':''}${veil?' veil':''}"><input type="checkbox" id="${esc(cid)}" data-k="${esc(it.k)}" data-i="${i}"${d?' checked':''}${veil?' tabindex="-1"':''}><label for="${esc(cid)}"><span class="tx">${esc(s.text)}</span>${s.missable?'<span class="tag">Missable</span>':''}${s.location?`<span class="loc">${esc(s.location)}</span>`:''}${s.warning?`<span class="warn">${esc(s.warning)}</span>`:''}</label></li>`}).join('');
+  const meta=[['First met',it.firstMeet],['Rewards',it.rewards],['Feeds ending',it.endingTie],['Related quests',(it.relatedQuests||[]).join(', ')]].filter(m=>m[1]);
+  const fails=it.failConditions||it.lockouts||[];
+  const open=p.open[it.k]??(st==='active');
+  return `<details class="card ${st}" id="${esc(it.k.replace(':','-'))}" data-k="${esc(it.k)}"${open?' open':''}><summary>${ring(it)}<span><span class="npc">${esc(it.npc)}</span><span class="qt">${esc(it.title)}</span></span><span class="st ${st}">${st==='failed'&&it.kind==='e'?'Locked':LBL[st]}</span></summary><div class="body">
+  ${p.sync&&p.sync.info&&p.sync.info[it.k]?`<p class="save"><b>From your save:</b> ${esc(p.sync.info[it.k])}</p>`:''}
+  ${it.summary?`<p class="sum">${esc(it.summary)}</p>`:''}
+  ${meta.length?`<dl>${meta.map(m=>`<dt>${m[0]}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl>`:''}
+  ${fails.length?`<div class="fails"><b>Can fail or lock out if</b><ul>${fails.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:''}
+  <ol>${steps}</ol>
+  ${hid?`<button type="button" class="lamp" data-show="${esc(it.k)}">Raise the lamp: reveal ${hid} more step${hid>1?'s':''}</button>`:''}
+  ${p.shown[it.k]&&S.spoil!=='all'?`<button type="button" class="lamp" data-hide="${esc(it.k)}">Hide upcoming steps again</button>`:''}
+  <textarea class="note" data-note="${esc(it.k)}" aria-label="Notes for ${esc(it.title)}" placeholder="Your notes">${esc(p.notes[it.k]||'')}</textarea>
+  <div class="acts"><button type="button" data-fail="${esc(it.k)}">${st==='failed'?'Unmark failed':'Mark as failed'}</button><button type="button" data-clr="${esc(it.k)}">Clear ticks</button></div>
+  ${it.confidence&&it.confidence!=='high'?`<p class="low">Less certain: guides disagree or are thin on this ${it.kind==='e'?'ending':'questline'}.</p>`:''}
+  </div></details>`;
+}
+function render(){
+  const p=P(),qs=items.filter(i=>i.kind==='q'),es=items.filter(i=>i.kind==='e');
+  document.getElementById('pf').innerHTML=Object.entries(S.profiles).map(([id,v])=>`<option value="${esc(id)}"${id===S.cur?' selected':''}>${esc(v.name)}</option>`).join('');
+  const pn=document.getElementById('pn');if(document.activeElement!==pn)pn.value=p.name;
+  document.getElementById('qsum').textContent=`${qs.filter(i=>status(i)==='done').length} of ${qs.length} complete`;
+  document.getElementById('rings').innerHTML=qs.map(i=>`<button type="button" class="ring ${status(i)}" data-go="${esc(i.k)}" title="${esc(i.title)}">${ring(i)}<small>${esc(i.npc)}</small></button>`).join('');
+  document.getElementById('pills').innerHTML=es.map(e=>{const n=cnt(e),L=e.steps.length,lk=!!P().failed[e.k];return `<button type="button" class="pill${lk?' locked':''}" data-go="${esc(e.k)}" style="all:unset;cursor:pointer;display:block"><b>${esc(e.name)}<span>${lk?'Locked':n+'/'+L}</span></b><div class="bar"><i style="width:${lk?100:L?n/L*100:0}%;background:${lk?'var(--track)':tone(e)}"></i></div></button>`}).join('');
+  document.getElementById('chips').innerHTML=FIL.map(([v,l])=>`<button type="button" class="chip" data-f="${v}" aria-pressed="${S.filter===v}">${l}</button>`).join('');
+  document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',S.spoil===b.dataset.sp));
+  const ql=qs.filter(match),el=es.filter(match);
+  document.getElementById('ql').innerHTML=ql.length?ql.map(card).join(''):'<p class="empty">No questlines match this filter.</p>';
+  document.getElementById('el').innerHTML=el.length?el.map(card).join(''):'<p class="empty">No endings match this filter.</p>';
+}
+function staticParts(){
+  document.getElementById('miss').innerHTML=(E.missables||[]).map(m=>`<li>${esc(m.text)}${m.affects?` <small>Affects: ${esc(m.affects)}</small>`:''}</li>`).join('');
+  document.getElementById('tips').innerHTML=(E.tips||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  const src=[...new Set([...(Q.sources||[]),...(E.sources||[])])];
+  document.getElementById('src').innerHTML=src.map(u=>/^https?:\/\//.test(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`:`<li>${esc(u)}</li>`).join('');
+}
+const upd=()=>{save();render()};
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox][data-k]')){const id=t.dataset.k+'#'+t.dataset.i;const p=P();p.auto=p.auto||{};if(t.checked)p.done[id]=1;else delete p.done[id];delete p.auto[id];upd();const c=document.getElementById(t.id);if(c)c.focus()}
+  else if(t.id==='pf'){S.cur=t.value;upd()}
+  else if(t.id==='sslot'){const x=FILES[+t.value];const pid=x&&Object.keys(S.profiles).find(id=>S.profiles[id].sync&&S.profiles[id].sync.slot===x.slot);if(pid&&pid!==S.cur){S.cur=pid;upd()}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.note){P().notes[t.dataset.note]=t.value;save()}
+  else if(t.id==='pn'){P().name=t.value||'Untitled';save();document.querySelector('#pf option:checked').textContent=P().name}
+  else if(t.id==='srch'){q=t.value.trim().toLowerCase();render()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.card')){P().open[d.dataset.k]=d.open;save()}},true);
+let delArm=0;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.f){S.filter=d.f;upd()}
+  else if(d.sp){S.spoil=d.sp;upd()}
+  else if(d.show){P().shown[d.show]=1;upd()}
+  else if(d.hide){delete P().shown[d.hide];upd()}
+  else if(d.fail){const p=P();if(p.failed[d.fail])delete p.failed[d.fail];else p.failed[d.fail]=1;if(p.autoFail)delete p.autoFail[d.fail];upd()}
+  else if(d.clr){const it=byK[d.clr];it.steps.forEach((_,i)=>delete P().done[it.k+'#'+i]);delete P().failed[it.k];upd()}
+  else if(d.go){S.filter='all';q='';document.getElementById('srch').value='';P().open[d.go]=true;upd();const el=document.getElementById(d.go.replace(':','-'));if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+  else if(b.id==='padd'){let n=1;while(S.profiles['p'+n])n++;S.profiles['p'+n]=newProf('Playthrough '+n);S.cur='p'+n;upd()}
+  else if(b.id==='pdel'){if(Object.keys(S.profiles).length<2){b.textContent='Keep at least one';setTimeout(()=>b.textContent='Delete',1600);return}
+    if(!delArm){delArm=1;b.textContent='Click again to delete';setTimeout(()=>{delArm=0;b.textContent='Delete'},3000);return}
+    delArm=0;b.textContent='Delete';delete S.profiles[S.cur];S.cur=Object.keys(S.profiles)[0];upd()}
+  else if(b.id==='rst'){if(b.dataset.arm){const n=P().name;S.profiles[S.cur]=newProf(n);delete b.dataset.arm;b.textContent='Reset this playthrough';upd()}else{b.dataset.arm=1;b.textContent='Click again to reset';setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset this playthrough'},3000)}}
+  else if(b.id==='cp'){const code='LOTFQ1:'+btoa(unescape(encodeURIComponent(JSON.stringify(P()))));const m=document.getElementById('cpm');
+    Promise.resolve().then(()=>navigator.clipboard.writeText(code)).then(()=>m.textContent='Copied. Paste it somewhere safe.',()=>{document.getElementById('imp').value=code;m.textContent='Copying was blocked; the code is in the box on the right. Select and copy it.'})}
+  else if(b.id==='impb'){const m=document.getElementById('impm');try{const raw=document.getElementById('imp').value.trim().replace(/^LOTFQ1:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!o||typeof o.done!=='object')throw 0;
+    let n=1;while(S.profiles['p'+n])n++;S.profiles['p'+n]={...newProf((o.name||'Imported')+' (imported)'),...o,name:(o.name||'Imported')+' (imported)'};S.cur='p'+n;upd();m.textContent='Imported and selected.'}catch(err){m.textContent='That code could not be read. Check it was copied whole.'}}
+});
+/* ---------- save sync ---------- */
+const dec1=new TextDecoder('windows-1252');
+async function inflate(u8){const ds=new DecompressionStream('deflate');return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer())}
+async function parseSave(buf){
+  const b=new Uint8Array(buf),dv=new DataView(buf);
+  if(dec1.decode(b.subarray(0,4))!=='GVAS')throw new Error('That file is not a Lords of the Fallen save.');
+  let p=4;const sv=dv.getInt32(p,true);p+=8;if(sv>=3)p+=4;p+=10;
+  const fs=()=>{const n=dv.getInt32(p,true);p+=4;if(n<0){p+=-n*2;return ''}const s=dec1.decode(b.subarray(p,p+n-1));p+=n;return s};
+  fs();p+=4;const cc=dv.getInt32(p,true);p+=4+cc*20;
+  const cls=fs();
+  if(!/LOTF2SaveGame$/.test(cls))throw new Error(cls.includes('LOTF2')?'This is a settings or photo save, not a character save.':'That file is not a Lords of the Fallen save.');
+  p+=4;const parts=[];
+  while(p+8<b.length&&dv.getUint32(p,true)===0x9E2A83C1){
+    p+=17;const bs=Number(dv.getBigInt64(p-9,true)),su=Number(dv.getBigInt64(p+8,true));p+=16;
+    const n=Math.ceil(su/bs),cs=[];for(let i=0;i<n;i++){cs.push(Number(dv.getBigInt64(p,true)));p+=16}
+    for(const c of cs){parts.push(b.subarray(p,p+c));p+=c}
+  }
+  if(!parts.length)throw new Error('Could not find game data in that save.');
+  const outs=await Promise.all(parts.map(inflate));
+  const tot=outs.reduce((a,o)=>a+o.length,0),raw=new Uint8Array(tot);let o=0;for(const x of outs){raw.set(x,o);o+=x.length}
+  const rv=new DataView(raw.buffer);
+  let base=Math.max(0,tot-6e6),s=dec1.decode(raw.subarray(base));
+  if(s.indexOf('QuestDirectorSaveData')<0){base=0;s=dec1.decode(raw)}
+  const qd=s.lastIndexOf('QuestDirectorSaveData');if(qd<0)throw new Error('No quest data found in that save.');
+  const ws=s.lastIndexOf('WorldStateSavedData',qd),j=s.indexOf('{"',ws),jl=rv.getInt32(base+j-4,true);
+  const W=JSON.parse(s.substr(j,jl-1));
+  const Q={};
+  for(const [k,v] of Object.entries(W)){const m=/^GameState\.Flags\.(?:Persistent\.)?Quest\.(.+?)\.(Status|CurrentStateID|Step\.(\d+)\.Completed)$/.exec(k);if(!m)continue;
+    const q=Q[m[1]]||(Q[m[1]]={status:0,cur:'',max:-1,maxDone:-1,done:0});
+    if(m[2]==='Status')q.status=+v;else if(m[2]==='CurrentStateID')q.cur=String(v).replace(/.*\.Step\./,'');else{const i=+m[3];if(i>q.max)q.max=i;if(+v===1){q.done++;if(i>q.maxDone)q.maxDone=i}}}
+  const names=['GeneralTags','QuestsStateReachedTags','QuestsStateActivatedTags','QuestsStateCompleteTags','DeadNPCTags','LastVisitedArea'];
+  const pos=names.map(n=>s.indexOf(n,qd)),T={};
+  names.slice(0,5).forEach((n,i)=>{T[n]=new Set((s.slice(pos[i]+n.length,pos[i+1]>0?pos[i+1]:pos[i]+4e5).match(/[\x20-\x7e]{3,}/g)||[]).filter(t=>/^[A-Za-z][\w]*\.[\w.]+$/.test(t)))});
+  const strAfter=(key,type)=>{const k=s.indexOf(key+'\0',qd);if(k<0)return '';const t=s.indexOf(type+'\0',k);if(t<0||t-k>60)return '';let q=base+t+type.length+1+9;const n=rv.getInt32(q,true);return n>0&&n<200?dec1.decode(raw.subarray(q+4,q+3+n)):''};
+  const area=(s.slice(pos[5],pos[5]+300).match(/Quest\.Location\.[\w.]+/)||[''])[0];
+  return {name:strAfter('PlayerName','StrProperty'),area,Q,T,all:new Set([...Object.values(T)].flatMap(x=>[...x]))};
+}
+const prettyArea=a=>{const m={Hub:'Skyrest Bridge'};const t=a.replace(/^Quest\.Location\.(Entrance\.)?/,'');return m[t]||t.replace(/\./g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/ Quest Step\d+/,'')};
+const BEA=['Swamp','UpperCityB','DeepForest','PenitentTower','HighSee'];
+const SYNC={
+ 'q:gerlinde-sparky':{q:'NPC.Gerlinde',npc:'Gerlinde'},'q:byron-missing-pendant':{q:'NPC.Byron',npc:'Byron'},
+ 'q:thehk-ihir-rejected-pilgrim':{q:'NPC.ThehkIhir',npc:'ThehkIhir'},'q:exacter-dunmire':{q:'NPC.Dunmire',npc:'Dunmire'},
+ 'q:damarose-adyrs-servant':{q:'NPC.Damarose',npc:'Damarose'},'q:drustan-brothers':{q:'NPC.Drustan',npc:'Drustan'},
+ 'q:kukajin-envenomed':{q:'NPC.Kukajin',npc:'Kukajin'},'q:tortured-prisoner-sophesia':{q:'NPC.Sophesia',npc:'Sophesia'},
+ 'q:andreas-of-ebb':{q:'NPC.Andreas',npc:'Andreas'},'q:paladin-isaac':{q:'NPC.Isaac',npc:'Isaac'},
+ 'q:stomund-captains-journey':{q:'NPC.Stomund',npc:'Stomund'},'q:iron-wayfarer':{q:'NPC.Harkyn',npc:'Harkyn'},
+ 'q:molhu-umbral':{q:'NPC.Molhu',npc:'Molhu'},'q:pieta-renewal':{q:'NPC.Pieta',npc:'Pieta'},
+ 'q:bucketlord-way-of-the-bucket':{q:'PostLaunch.BucketLord'},'q:trial-radiant-spirit':{q:'PostLaunch.IlluminatorAubrey'},
+ 'q:trial-rhogar-spirit':{q:'PostLaunch.GeneralEngstrom'},'q:herald-of-the-maw':{q:'PostLaunch.HeraldOfTheMaw'},
+ 'q:iselle-cleric-mind':{q:'Ending.Rhogar',onlyDone:1}
+};
+const ENDS={
+ radiance:{steps:{0:d=>d.cl>=1,1:d=>d.cl>=2,2:d=>d.cl>=3,3:d=>d.cl>=4,4:d=>d.cl>=5,6:d=>d.done('Kill.MiniBoss.Harkyn'),7:d=>d.done('Kill.MiniBoss.Damarose'),10:d=>d.done('Ending.Radiant')||d.done('Kill.Boss.TrueAdyr')},lock:d=>d.done('Beacon.FirstEmpowered')&&'locked: a beacon was overloaded',fin:d=>d.done('Ending.Radiant')},
+ inferno:{steps:{2:d=>d.done('Kill.MiniBoss.Harkyn'),6:d=>d.em>=1||d.done('Beacon.AllBeaconsEmpowered'),7:d=>d.em>=2||d.done('Beacon.AllBeaconsEmpowered'),8:d=>d.em>=3||d.done('Beacon.AllBeaconsEmpowered'),9:d=>d.em>=4||d.done('Beacon.AllBeaconsEmpowered'),10:d=>d.em>=5||d.done('Beacon.AllBeaconsEmpowered'),11:d=>d.done('Kill.Boss.Abbess'),12:d=>d.done('Ending.Rhogar')},lock:d=>d.done('Beacon.FirstCleansed')&&'locked: a beacon was cleansed',fin:d=>d.done('Ending.Rhogar')},
+ umbral:{steps:{4:d=>d.done('NPC.UmbralWell.Entry'),7:d=>d.done('ParasiteColumn.LampHunter'),13:d=>d.done('ParasiteColumn.Harkyn'),16:d=>d.done('ParasiteColumn.Pieta'),17:d=>d.done('Ending.Umbral')},lock:d=>d.done('Beacon.FirstCleansed')&&'locked: a beacon was cleansed',fin:d=>d.done('Ending.Umbral')}
+};
+function applySave(sv,label){
+  const p=P(),Q=sv.Q,done=n=>!!Q[n]&&Q[n].status===2;
+  const d={done,cl:BEA.filter(b=>done(`Beacon.${b}.Ending.Radiant`)).length,em:BEA.filter(b=>done(`Beacon.${b}.Ending.Rhogar`)).length};
+  const info={};let n=0;
+  for(const id in (p.auto||{}))delete p.done[id];
+  for(const k in (p.autoFail||{}))delete p.failed[k];
+  p.auto={};p.autoFail={};
+  const tick=(it,upto,extra)=>{for(let i=0;i<it.steps.length;i++){const id=it.k+'#'+i;if((i<upto||(extra&&extra.has(i)))&&!p.done[id]){p.done[id]=1;p.auto[id]=1}}};
+  const fail=k=>{if(!p.failed[k]){p.failed[k]=1;p.autoFail[k]=1}};
+  for(const it of items){
+    if(it.kind==='q'){
+      const r=SYNC[it.k];if(!r)continue;const st=Q[r.q];
+      if(!st){info[it.k]='not in this save';continue}
+      const failTag=r.npc&&[...sv.all].find(t=>t.startsWith(`Character.NPC.${r.npc}.Quest.Failed`));
+      if(failTag){fail(it.k);const why=failTag.split('.Failed')[1].replace(/^\./,'').replace(/\./g,' ').replace(/Ending Radiant 01/,'a beacon was cleansed').trim();info[it.k]=why?`failed (${why})`:'failed'}
+      if(st.status===2&&!failTag){tick(it,it.steps.length);info[it.k]='complete'}
+      else if(r.onlyDone){info[it.k]='not reached yet'}
+      else if(st.maxDone<0){if(!failTag)info[it.k]='not started'}
+      else{tick(it,Math.max(1,Math.floor((st.maxDone+1)/(st.max+1)*it.steps.length)));if(!failTag)info[it.k]=`in progress, game step ${st.maxDone+1} of ${st.max+1} (position estimated)`}
+      n++;
+    }else{
+      const r=ENDS[it.id];if(!r)continue;
+      const lk=r.lock(d),ex=new Set(Object.entries(r.steps).filter(([,f])=>f(d)).map(([i])=>+i));
+      if(r.fin(d))tick(it,it.steps.length);else tick(it,0,ex);
+      if(lk&&!r.fin(d))fail(it.k);
+      const bt=it.id==='umbral'?'':` Beacons: ${d.cl} cleansed, ${d.em} overloaded of 5.`;
+      info[it.k]=(r.fin(d)?'ending reached.':lk?lk[0].toUpperCase()+lk.slice(1)+'.':'still possible.')+bt;n++;
+    }
+  }
+  p.sync={label,time:new Date().toLocaleString(),info};
+  return n;
+}
+const FILES=[];
+function slotList(files){
+  const by={};
+  for(const f of files){const m=/^Save(\d+)(_b\d+)?\.sav$/i.exec(f.name);if(!m)continue;const k=+m[1];if(!by[k]||f.lastModified>by[k].lastModified)by[k]=f}
+  return Object.keys(by).sort((a,b)=>a-b).map(k=>({slot:+k,file:by[k]}));
+}
+const smsg=(t,c)=>{const m=document.getElementById('smsg');m.textContent=t;m.className='smsg'+(c?' '+c:'')};
+const fmtD=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const INFO=new Map();
+async function loadFiles(list){
+  const sl=slotList([...list]);FILES.length=0;FILES.push(...sl);
+  const sel=document.getElementById('sslot');
+  if(!sl.length){sel.innerHTML='<option>No character saves found</option>';sel.disabled=true;document.getElementById('ssync').disabled=true;smsg('No SaveNN.sav files found there. Pick the SaveGames folder inside %LOCALAPPDATA%\\LOTF2\\Saved.','err');return}
+  const lbl=x=>`Slot ${x.slot}${x.info?` · ${x.info.name||'Unnamed'} · ${prettyArea(x.info.area)}`:''} · saved ${fmtD(x.file.lastModified)}`;
+  const draw=()=>{sel.innerHTML=sl.map((x,i)=>`<option value="${i}">${esc(lbl(x))}</option>`).join('');const last=P().sync&&P().sync.slot;const i=sl.findIndex(x=>x.slot===last);sel.value=String(i>=0?i:sl.reduce((a,x,i)=>x.file.lastModified>sl[a].file.lastModified?i:a,0))};
+  draw();sel.disabled=false;document.getElementById('ssync').disabled=false;
+  smsg(`Found ${sl.length} save slot${sl.length>1?'s':''}. Reading character names…`);
+  for(const x of sl){try{const v=sel.value,key=x.file.name+'|'+x.file.lastModified;x.info=INFO.get(key)||await parseSave(await x.file.arrayBuffer());INFO.set(key,x.info);draw();sel.value=v}catch(e){x.err=e.message}}
+  smsg(`Found ${sl.length} save slot${sl.length>1?'s':''}. Choose one and press Sync with save.`,'ok');
+}
+async function doSync(){
+  const x=FILES[+document.getElementById('sslot').value];if(!x)return;
+  const btn=document.getElementById('ssync');btn.disabled=true;smsg('Reading save…');
+  try{
+    if(x.file._h){const h=x.file._h;x.file=await h.getFile();x.file._h=h}
+    const info=await parseSave(await x.file.arrayBuffer());x.info=info;
+    const label=`Slot ${x.slot} · ${info.name||'Unnamed'} · ${prettyArea(info.area)}`;
+    const nm=`${info.name||'Unnamed'} (slot ${x.slot})`;
+    if(P().sync&&P().sync.slot!=null&&P().sync.slot!==x.slot){
+      let pid=Object.keys(S.profiles).find(id=>S.profiles[id].sync&&S.profiles[id].sync.slot===x.slot);
+      if(!pid){let n=1;while(S.profiles['p'+n])n++;pid='p'+n;S.profiles[pid]=newProf(nm)}
+      S.cur=pid;
+    }
+    if(/^Playthrough \d+$/.test(P().name))P().name=nm;
+    const n=applySave(info,label);P().sync.slot=x.slot;upd();
+    smsg(`Synced ${label} (saved ${fmtD(x.file.lastModified)}). Updated ${n} questlines and endings.${APP?(S.autosync!==false?' It updates by itself whenever the game saves.':' Press Refresh saves after playing.'):x.file._h?' After playing more, press Select default folder to sync again.':' After playing more, choose the folder again and sync to pick up new progress.'}`,'ok');
+  }catch(e){smsg(e&&e.name==='NotReadableError'?'The save changed on disk since you chose it. Choose the save folder again, then sync.':(e.message||'Could not read that save.'),'err')}
+  btn.disabled=false;
+}
+const canFS='showDirectoryPicker' in window&&window.self===window.top;
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('lotf-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const kv=async(k,v)=>{const db=await idb();return new Promise((res,rej)=>{const st=db.transaction('kv',v===undefined?'readonly':'readwrite').objectStore('kv');const r=v===undefined?st.get(k):st.put(v,k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})};
+async function filesFromDir(dir,depth){
+  const out=[],subs=[];
+  for await(const [name,h] of dir.entries()){
+    if(h.kind==='file'&&/^Save\d+(_b\d+)?\.sav$/i.test(name)){const f=await h.getFile();f._h=h;out.push(f)}
+    else if(h.kind==='directory'&&depth<3&&/^(LOTF2|Saved|SaveGames)$/i.test(name))subs.push(h);
+  }
+  if(out.length)return out;
+  for(const s of subs){const r=await filesFromDir(s,depth+1);if(r.length)return r}
+  return out;
+}
+const PICK_HELP='Pick the "Saves" folder in the same folder as this tracker file. Chrome won\'t open folders inside AppData, so that Saves folder is a link to your game saves. It will be remembered, so next time one click is enough.';
+async function openDir(useSaved){
+  if(!canFS){document.getElementById('sfold').click();return}
+  try{
+    let dir=useSaved?await kv('saveDir').catch(()=>null):null;
+    if(dir){let ok=await dir.queryPermission({mode:'read'});if(ok!=='granted')ok=await dir.requestPermission({mode:'read'});if(ok!=='granted')dir=null}
+    if(!dir){smsg(PICK_HELP);dir=await window.showDirectoryPicker({id:'lotf-saves',mode:'read',startIn:'documents'})}
+    smsg('Reading your save folder…');
+    const files=await filesFromDir(dir,0);
+    if(!files.length){smsg('No Lords of the Fallen saves in that folder. '+PICK_HELP,'err');return}
+    await kv('saveDir',dir).catch(()=>{});
+    await loadFiles(files);
+    if(P().sync&&P().sync.slot!=null&&FILES.some(x=>x.slot===P().sync.slot))await doSync();
+  }catch(e){if(e&&e.name==='AbortError')smsg('No folder chosen. '+PICK_HELP);else smsg('Could not open the save folder: '+((e&&e.message)||'unknown error'),'err')}
+}
+const APP=!!(window.chrome&&window.chrome.webview),SAVES='https://saves.tracker.local/';
+async function appFiles(){
+  const r=await fetch(SAVES+'list.json',{cache:'no-store'});const j=await r.json();
+  if(!j.exists)throw new Error('No Lords of the Fallen saves found in '+j.folder+'. Start the game once so it creates them.');
+  return j.files.map(f=>({name:String(f.name),lastModified:+f.mtime,size:+f.size,arrayBuffer:()=>fetch(SAVES+encodeURIComponent(f.name),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Could not read '+f.name+'. The game may be saving; try again in a moment.');return r.arrayBuffer()})}));
+}
+let busy=false;
+async function appRefresh(){
+  if(busy)return;busy=true;
+  try{const files=await appFiles();await loadFiles(files);if(P().sync&&P().sync.slot!=null&&FILES.some(x=>x.slot===P().sync.slot))await doSync()}
+  catch(e){smsg((e&&e.message)||'Could not read your saves.','err')}
+  busy=false;
+}
+if(APP){
+  document.getElementById('srefb').addEventListener('click',appRefresh);
+  document.getElementById('sauto').addEventListener('change',e=>{S.autosync=e.target.checked;save()});
+  window.chrome.webview.addEventListener('message',e=>{if(e.data==='saves-changed'&&S.autosync!==false)appRefresh()});
+}
+document.getElementById('sdefb').addEventListener('click',()=>openDir(true));
+document.getElementById('sfoldb').addEventListener('click',()=>openDir(false));
+document.getElementById('sfileb').addEventListener('click',()=>document.getElementById('sfile').click());
+document.getElementById('sfold').addEventListener('change',e=>{if(e.target.files.length)loadFiles(e.target.files);e.target.value=''});
+document.getElementById('sfile').addEventListener('change',e=>{if(e.target.files.length)loadFiles(e.target.files);e.target.value=''});
+document.getElementById('ssync').addEventListener('click',doSync);
+window.__lotf={parseSave,applySave,loadFiles,doSync};
+function migrate(){for(const p of Object.values(S.profiles)){if(p.sync&&!p.auto){p.auto={...p.done};p.autoFail={...p.failed}}}
+  if(!S.endV){/* beacon steps were split into five: shift saved ending ticks */
+    const map=(e,i)=>e==='radiance'?(i===0?[0,1,2,3,4]:[i+4]):e==='inferno'?(i<6?[i]:i===6?[6,7,8,9,10]:[i+4]):[i];
+    const fix=m=>{if(!m)return m;const o={};for(const[k,v]of Object.entries(m)){const x=/^e:(\w+)#(\d+)$/.exec(k);if(!x){o[k]=v;continue}for(const j of map(x[1],+x[2]))o['e:'+x[1]+'#'+j]=v}return o};
+    for(const p of Object.values(S.profiles)){p.done=fix(p.done)||{};if(p.auto)p.auto=fix(p.auto)}
+    S.endV=2}}
+function start(data){
+  if(valid(data))S=data;else if(!valid(S))S=blank();
+  window.claude?.hot?.snapshot?.(()=>S);
+  migrate();save();
+  staticParts();render();
+  if(APP){document.body.classList.add('app');document.getElementById('sauto').checked=S.autosync!==false;smsg('Reading your saves straight from the game folder…');appRefresh()}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>

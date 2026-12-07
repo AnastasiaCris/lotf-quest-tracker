@@ -1,0 +1,401 @@
+{
+    "sources":  [
+                    "https://thelordsofthefallen.wiki.fextralife.com/Ending",
+                    "https://thelordsofthefallen.wiki.fextralife.com/The+Iron+Wayfarer",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Harkyn\u0027s+Umbral+Parasite",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Rune+of+Adyr",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Bramis+Castle",
+                    "https://thelordsofthefallen.wiki.fextralife.com/Molhu",
+                    "https://powerpyx.com/?p=219582",
+                    "https://www.powerpyx.com/lords-of-the-fallen-2023-all-side-quests-walkthrough/",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/umbral-ending/z811024",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/adyr-ending/z511111",
+                    "https://www.gamepressure.com/lords-of-the-fallen-2023/radiance-ending/z411110",
+                    "https://gameranx.com/features/id/480427/article/lords-of-the-fallen-how-to-unlock-the-umbral-ending-secret-guide/",
+                    "https://steamcommunity.com/app/1501750/discussions/0/3948029052452401379",
+                    "https://gematsu.com/2024/04/lords-of-the-fallen-version-1-5-update-master-of-fate-now-available",
+                    "https://news.xbox.com/en-us/2024/04/26/lords-of-the-fallen-update-roguelike/"
+                ],
+    "endings":  [
+                    {
+                        "id":  "radiance",
+                        "name":  "Radiance (Orius / \u0027good\u0027 ending)",
+                        "summary":  "The default path: purify Mournstead\u0027s beacons and confront the demon god directly.",
+                        "steps":  [
+                                      {
+                                          "text":  "Cleanse your 1st beacon: beat its Colossal Sentinel and choose to cleanse it. All five must be cleansed, in any order.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  "Cleansing the first beacon commits you to this ending and permanently closes Inferno and Umbral (and fails Damarose\u0027s quest)."
+                                      },
+                                      {
+                                          "text":  "Cleanse your 2nd beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 3rd beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 4th beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cleanse your 5th beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Do not trade the Rune of Adyr to the friendly Remnant in Mother\u0027s Lull (the Withered Rune swap is Umbral-only).",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Receiving the Withered Rune of Adyr blocks Radiance."
+                                      },
+                                      {
+                                          "text":  "Travel to the Bramis Castle gate and defeat The Iron Wayfarer, who drops the Rune of Adyr if he took it earlier. With all beacons cleansed, the gate can be opened.",
+                                          "location":  "Upper Calrath / Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "If Damarose the Marked is still alive, she confronts you at the castle gatehouse as a boss. Defeat her to continue.",
+                                          "location":  "Bramis Castle gatehouse",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Push through the castle and defeat The Sundered Monarch in the throne room.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Speak to the Effigy of Adyr and pick the option to enter the Rhogar realm.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Defeat Adyr, the Bereft Exile to see the ending (trophy \u0027In Light We Walk\u0027, unlocks the Radiant Purifier NG+ class).",
+                                          "location":  "Rhogar realm",
+                                          "missable":  false,
+                                          "warning":  null
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Getting the Withered Rune of Adyr from the Remnant in Mother\u0027s Lull",
+                                         "Leaving any beacon uncleansed (the castle gate will not open on this route)"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked"
+                                          ],
+                        "confidence":  "high"
+                    },
+                    {
+                        "id":  "inferno",
+                        "name":  "Inferno (Adyr / \u0027evil\u0027 ending)",
+                        "summary":  "Side with the demon god and use his power to overload the beacons.",
+                        "steps":  [
+                                      {
+                                          "text":  "Defeat every Colossal Sentinel but never choose to cleanse any beacon.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  true,
+                                          "warning":  "Cleansing even one beacon locks you into Radiance."
+                                      },
+                                      {
+                                          "text":  "Take the Rune of Adyr from the altar in the Abbey. Picking it up starts the Rapturous Huntress of the Dusk fight.",
+                                          "location":  "Abbey of the Hallowed Sisters",
+                                          "missable":  false,
+                                          "warning":  "Do not hand the rune to the Remnant in Mother\u0027s Lull."
+                                      },
+                                      {
+                                          "text":  "If The Iron Wayfarer walked off with the rune, defeat him at the Bramis Castle gate to recover it.",
+                                          "location":  "Upper Calrath / Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Open the castle gate without having cleansed a beacon. A cutscene plays and your Dark Crusader Rosary becomes broken.",
+                                          "location":  "Bramis Castle gate",
+                                          "missable":  false,
+                                          "warning":  "Entering the castle this way locks you into Inferno, so Umbral becomes impossible."
+                                      },
+                                      {
+                                          "text":  "Defeat The Sundered Monarch.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Interact with the Effigy of Adyr to turn your rune into the Empowered Rune of Adyr.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 1st beacon with the Empowered Rune. All five must be overloaded. Leaving The Empyrean for last is the smoothest order.",
+                                          "location":  "All five beacon sites",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 2nd beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 3rd beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 4th beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Overload your 5th beacon with the Empowered Rune.",
+                                          "location":  "Forsaken Fen, Fief of the Chill Curse, Tower of Penance, Upper Calrath, The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "If you haven\u0027t already, defeat Judge Cleric, the Radiant Sentinel. Then use the Empowered Rune on her true form near The Empyrean beacon to enter her mind.",
+                                          "location":  "The Empyrean",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Speak to Iselle while holding the Empowered Rune to trigger the ending (trophy \u0027Lord of the Risen\u0027, unlocks the Lord NG+ class).",
+                                          "location":  "Judge Cleric\u0027s mind",
+                                          "missable":  false,
+                                          "warning":  null
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Cleansing any beacon",
+                                         "Getting the Withered Rune of Adyr from the Remnant in Mother\u0027s Lull"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked",
+                                              "Judge Cleric / Iselle"
+                                          ],
+                        "confidence":  "high"
+                    },
+                    {
+                        "id":  "umbral",
+                        "name":  "Umbral (secret ending)",
+                        "summary":  "Serve the Umbral realm by feeding its Mother, at the cost of several allies\u0027 lives.",
+                        "steps":  [
+                                      {
+                                          "text":  "Never cleanse a beacon at any point.",
+                                          "location":  null,
+                                          "missable":  true,
+                                          "warning":  "One cleansed beacon ends this route."
+                                      },
+                                      {
+                                          "text":  "Exhaust The Iron Wayfarer\u0027s dialogue at every encounter and view his Umbral stigmas. He appears at Redcopse, the windmill cave, Lower Calrath (Umbral), the Upper Calrath stairs and interior, and the cliff at the Vestige of Ferrers.",
+                                          "location":  "Redcopse, Lower Calrath, Upper Calrath",
+                                          "missable":  true,
+                                          "warning":  "His parasite is required later. Some players report that killing The Hushed Saint before speaking with him removes him (unverified)."
+                                      },
+                                      {
+                                          "text":  "Free Gerlinde with the Prison Key so she moves to Skyrest Bridge. Keep Damarose alive and talk to her at each stop along her path.",
+                                          "location":  "Pilgrim\u0027s Perch / Skyrest Bridge",
+                                          "missable":  true,
+                                          "warning":  "Both must be alive to be sacrificed later."
+                                      },
+                                      {
+                                          "text":  "Defeat Harrower Dervla and The Unbroken Promise, then find the strange well/altar in that arena.",
+                                          "location":  "Revelation Depths",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Buy the Umbral Scouring Clump from Molhu (paid in Umbral Scourings) and use it at the well to reach Mother\u0027s Lull.",
+                                          "location":  "Skyrest Bridge (Umbral) -\u003e Revelation Depths",
+                                          "missable":  false,
+                                          "warning":  "Finish Molhu\u0027s Bowl of Revelations quest early so his Remembrance shop is open before he dies."
+                                      },
+                                      {
+                                          "text":  "Take Damarose\u0027s Seedpod from the friendly Remnant and use it on Damarose, which kills her. Platform 1 appears.",
+                                          "location":  "Mother\u0027s Lull / Pilgrim\u0027s Perch or Shrine of Adyr",
+                                          "missable":  false,
+                                          "warning":  "Buy what you need from Damarose first. Her death is permanent this run."
+                                      },
+                                      {
+                                          "text":  "Collect Gerlinde\u0027s Seedpod and use it on Gerlinde, which kills her. Platform 2 appears.",
+                                          "location":  "Mother\u0027s Lull / Skyrest Bridge",
+                                          "missable":  false,
+                                          "warning":  "Gerlinde\u0027s upgrades and rune socketing end here. Upgrade gear first, or deliver all three Rune Tablets (the last one to Sparky) so another smith is available."
+                                      },
+                                      {
+                                          "text":  "Defeat The Lightreaper at any of his encounters (e.g. the Colossal Sentinel before the castle gate). Place The Lightreaper\u0027s Umbral Parasite in the open column in Molhu\u0027s room.",
+                                          "location":  "Upper Calrath / Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  "Killing him at his optional spots fails Isaac\u0027s quest."
+                                      },
+                                      {
+                                          "text":  "Get the Rune of Adyr at the Abbey, but do NOT use it on the castle gate.",
+                                          "location":  "Abbey of the Hallowed Sisters",
+                                          "missable":  true,
+                                          "warning":  "Opening the rooted castle door with the normal Rune locks you into Inferno."
+                                      },
+                                      {
+                                          "text":  "If The Iron Wayfarer took the rune, defeat him at the castle gate and take it back. Do not open the gate behind him yet.",
+                                          "location":  "Bramis Castle gate",
+                                          "missable":  true,
+                                          "warning":  "Do not enter the castle while holding the normal Rune."
+                                      },
+                                      {
+                                          "text":  "Trade the Rune of Adyr to the Remnant for the Withered Rune of Adyr and Melchior\u0027s Seedpod.",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Point of no return: Radiance and Inferno close for good."
+                                      },
+                                      {
+                                          "text":  "Open the castle gate with the Withered Rune and defeat The Sundered Monarch. Then use Melchior\u0027s Seedpod on his body above Adyr\u0027s effigy. Platform 3 appears.",
+                                          "location":  "Bramis Castle throne room",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "In the Umbral realm, find The Iron Wayfarer on a snowy ledge above the beacon tower. Use the Withered Rune on him to get Harkyn\u0027s Umbral Parasite (trophy \u0027The Last Step\u0027).",
+                                          "location":  "Fief of the Chill Curse (from Vestige of Svornil)",
+                                          "missable":  false,
+                                          "warning":  "Guides place him here after the gate fight. If you never fought him at the gate, one guide says he may be wherever he was last seen."
+                                      },
+                                      {
+                                          "text":  "Put Harkyn\u0027s Parasite in Molhu\u0027s column and talk to Molhu in the Umbral realm to learn the final target. Then rest once.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Talk to Pieta and choose to soulflay her, then defeat Elianne the Starved for her Umbral Parasite. Soulflay Elianne\u0027s stigma for her Remembrance.",
+                                          "location":  "Skyrest Bridge",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Last chance: buy all remaining Remembrance gear and Molhu\u0027s stock before the next step.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  true,
+                                          "warning":  "Molhu dies in the next step."
+                                      },
+                                      {
+                                          "text":  "Insert Elianne\u0027s Parasite, then speak to Molhu and pick \u0027Enter Mother\u0027s Lull\u0027. He sacrifices himself to create platform 4.",
+                                          "location":  "Skyrest Bridge (Umbral)",
+                                          "missable":  false,
+                                          "warning":  null
+                                      },
+                                      {
+                                          "text":  "Cross all four platforms in Mother\u0027s Lull and interact with the giant figure at the end (trophy \u0027Back to the Void\u0027, unlocks the Putrid Child NG+ class).",
+                                          "location":  "Mother\u0027s Lull",
+                                          "missable":  false,
+                                          "warning":  "Some players report a crash here. One suggested fix is to unequip cosmetic items first."
+                                      }
+                                  ],
+                        "lockouts":  [
+                                         "Cleansing any beacon",
+                                         "Opening the Bramis Castle gate with the normal Rune of Adyr",
+                                         "Damarose, Gerlinde, Molhu or The Iron Wayfarer dying some other way before their step",
+                                         "Skipping The Iron Wayfarer\u0027s encounters, which are needed for Harkyn\u0027s parasite"
+                                     ],
+                        "relatedQuests":  [
+                                              "The Iron Wayfarer",
+                                              "Damarose the Marked",
+                                              "Gerlinde",
+                                              "Molhu",
+                                              "Pieta",
+                                              "Melchior",
+                                              "Sparky"
+                                          ],
+                        "confidence":  "medium"
+                    }
+                ],
+    "missables":  [
+                      {
+                          "text":  "Cleansing the first beacon is the main ending fork. It commits you to Radiance and turns Damarose hostile.",
+                          "affects":  "Inferno, Umbral, Damarose the Marked"
+                      },
+                      {
+                          "text":  "Opening the Bramis Castle gate with no beacon cleansed and the normal Rune in hand locks you into Inferno.",
+                          "affects":  "Umbral, Radiance"
+                      },
+                      {
+                          "text":  "Giving the Rune of Adyr to the Remnant in Mother\u0027s Lull (for the Withered Rune) is permanent.",
+                          "affects":  "Radiance, Inferno"
+                      },
+                      {
+                          "text":  "Damarose\u0027s quest only completes on the Inferno route. Her last shop stop is in Bramis Castle before The Sundered Monarch.",
+                          "affects":  "Damarose the Marked, Inferno"
+                      },
+                      {
+                          "text":  "The Umbral route kills Damarose, Gerlinde and Molhu. Buy their stock and finish upgrades first.",
+                          "affects":  "Umbral, Gerlinde, Molhu, Damarose the Marked"
+                      },
+                      {
+                          "text":  "Taking the elevator up to Upper Calrath after the Skinstealer boss before finishing Byron\u0027s steps fails his quest.",
+                          "affects":  "Byron"
+                      },
+                      {
+                          "text":  "Drustan\u0027s quest fails if you open the Fief of the Chill Curse door before talking to him in Fitzroy\u0027s Gorge and Lower Calrath. It also fails if you don\u0027t light the campfire after talking to him in the Fief.",
+                          "affects":  "Drustan"
+                      },
+                      {
+                          "text":  "Kukajin\u0027s and Isaac\u0027s quests can\u0027t both be done in one playthrough. Refusing to pay Kukajin turns her hostile.",
+                          "affects":  "Kukajin, Isaac"
+                      },
+                      {
+                          "text":  "Killing The Lightreaper in his optional encounters fails Isaac\u0027s quest. Kukajin\u0027s quest needs you to die once during the Upper Calrath Lightreaper fight.",
+                          "affects":  "Isaac, Kukajin"
+                      },
+                      {
+                          "text":  "Using the big door to The Empyrean next to the Vestige before turning in Stomund\u0027s banner items fails his quest.",
+                          "affects":  "Stomund"
+                      },
+                      {
+                          "text":  "Give the third Rune Tablet to Sparky, not Gerlinde. That also leaves you a smith if Gerlinde dies.",
+                          "affects":  "Sparky, Gerlinde, Umbral"
+                      },
+                      {
+                          "text":  "Sophesia\u0027s quest branches on the Swaddling Cloth. Give it to her before The Sundered Monarch for the peaceful end, or keep it to fight her instead.",
+                          "affects":  "Sophesia"
+                      },
+                      {
+                          "text":  "Community claim: killing The Hushed Saint before meeting The Iron Wayfarer at the right points makes him disappear.",
+                          "affects":  "The Iron Wayfarer, Umbral"
+                      },
+                      {
+                          "text":  "Get the Bowl of Revelations to Molhu early. Boss Remembrance gear can\u0027t be bought after he dies.",
+                          "affects":  "Molhu, Umbral"
+                      },
+                      {
+                          "text":  "Thehk-Ihir\u0027s last shop stop is the Abbey of the Hallowed Sisters, and finishing his quest requires Judge Cleric to be dead.",
+                          "affects":  "Thehk-Ihir"
+                      }
+                  ],
+    "tips":  [
+                 "There\u0027s one autosave and no manual saves. Back up your save (cloud or local copy) before cleansing beacons, opening the castle gate, trading the Rune and sacrificing NPCs.",
+                 "Rest at a Vestige or reload the area to move NPCs to their next spot (Sophesia, Andreas, Byron, Kukajin, Molhu after each parasite).",
+                 "Check Skyrest Bridge after every major boss. Most NPCs return there to talk, collect payment or hand out rewards.",
+                 "Talk to every NPC until their lines repeat. Some quests, such as The Iron Wayfarer\u0027s, only count if every conversation was exhausted.",
+                 "Check the Umbral realm too. Molhu, some Iron Wayfarer encounters and many quest stigmas only appear there.",
+                 "Each playthrough gets one ending, so use NG+ for the others. Umbral and Inferno both need zero cleansed beacons, so play them before a Radiance run.",
+                 "Buy unique items from any NPC who might die or leave. Their stock doesn\u0027t move to other merchants.",
+                 "The v1.5 \u0027Master of Fate\u0027 update adds the Advanced Game Modifier System (randomizers, permadeath and more), unlocked after one completion. No changes to ending requirements were reported."
+             ]
+}

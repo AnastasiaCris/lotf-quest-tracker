@@ -1,0 +1,14 @@
+﻿# Build output
+App/
+dist/
+source/bin/
+source/obj/
+*.zip
+
+# Game saves never belong here
+*.sav
+
+# Editor / OS clutter
+.vs/
+*.user
+Thumbs.db
